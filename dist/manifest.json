@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "patchVersion": 1,
-  "payloadBase64": "eyJzY2hlbWFWZXJzaW9uIjoxLCJwYXRjaFZlcnNpb24iOjEsIm1pbkhvc3RBcGlWZXJzaW9uIjoxLCJtYXhIb3N0QXBpVmVyc2lvbiI6MCwiZm9yY2VCdWlsdEluIjpmYWxzZSwicGF0Y2hUYWciOiJ2MSIsInB1Ymxpc2hlZEF0IjoiMjAyNi0xMi0wMlQxMTo0NTo0NVoiLCJub3RlcyI6IkJhc2VsaW5lIEhvbmdndW8gaG90Zml4IG1hbmlmZXN0IChjb25maWctb25seSBwYXNzLXRocm91Z2gpLiIsImNvbmZpZyI6eyJ2NVBsYXllckVuZHBvaW50cyI6WyJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmViLmZxbm92ZWwuY29tL25vdmVsL3BsYXllci9tdWx0aV92aWRlb19tb2RlbC9wbGF5ZXIvdjEiLCJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmVhLmZxbm92ZWwuY29tL25vdmVsL3BsYXllci9tdWx0aV92aWRlb19tb2RlbC9wbGF5ZXIvdjEiXSwidjVWaWRlb1RhYkVuZHBvaW50cyI6WyJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmViLmZxbm92ZWwuY29tL3JlYWRpbmcvYm9va2FwaS92aWRlb190YWIvbXVsdGlfdmlkZW9fbW9kZWwvdjEvIiwiaHR0cHM6Ly9hcGk1LW5vcm1hbC1zaW5mb25saW5lYS5mcW5vdmVsLmNvbS9yZWFkaW5nL2Jvb2thcGkvdmlkZW9fdGFiL211bHRpX3ZpZGVvX21vZGVsL3YxLyJdLCJwbGF5YmFja0FwaUJhc2VzIjpbImh0dHBzOi8vYXBpNS1ub3JtYWwtc2luZm9ubGluZWIuZnFub3ZlbC5jb20vbm92ZWwvcGxheWVyL211bHRpX3ZpZGVvX21vZGVsL3YxLyIsImh0dHBzOi8vYXBpNS1ub3JtYWwtbGYuZnFub3ZlbC5jb20vbm92ZWwvcGxheWVyL211bHRpX3ZpZGVvX21vZGVsL3YxLyJdLCJvZmZpY2lhbFBsYXliYWNrQXBpQmFzZXMiOlsiaHR0cHM6Ly9hcGk1LW5vcm1hbC1zaW5mb25saW5lYS5mcW5vdmVsLmNvbS9ub3ZlbC9wbGF5ZXIvdmlkZW9fbW9kZWwvdjEvIiwiaHR0cHM6Ly9hcGk1LW5vcm1hbC1zaW5mb25saW5lYi5mcW5vdmVsLmNvbS9ub3ZlbC9wbGF5ZXIvdmlkZW9fbW9kZWwvdjEvIl0sInJlZ2lzdGVyVXJsIjoiaHR0cHM6Ly9sb2c1LWFwcGxvZy1sZi5mcW5vdmVsLmNvbS9zZXJ2aWNlLzIvZGV2aWNlX3JlZ2lzdGVyLz90dF9kYXRhPWEmY3JvbmV0X3ZlcnNpb249OGQ0MGY4MzNfMjAyNi0wMy0wMyZ0dG5ldF92ZXJzaW9uPTQuMi4yNDMuMzEtZG91eWluJnVzZV9zdG9yZV9yZWdpb25fY29va2llPTEiLCJhY3RpdmF0ZVVybEJhc2UiOiJodHRwczovL2xvZzUtYXBwbG9nLWxmLmZxbm92ZWwuY29tL3NlcnZpY2UvMi9hcHBfYWxlcnRfY2hlY2svIiwicHJpbWFyeUFpZCI6IjE5NjciLCJwcmltYXJ5QXBwTmFtZSI6Im5vdmVsYXBwIiwiYmFja3VwQWlkIjoiNTg1NDc4IiwiYmFja3VwQXBwTmFtZSI6Im5vdmVscmVhZCIsIm9mZmljaWFsQWlkIjoiODY2MiIsIm9mZmljaWFsQXBwTmFtZSI6Im5vdmVscmVhZCIsIm9mZmljaWFsVmVyc2lvbkNvZGUiOiI3NDMzMiIsIm9mZmljaWFsVmVyc2lvbk5hbWUiOiI3LjQuMy4zMiIsIm9mZmljaWFsQ2hhbm5lbCI6IjY5MzEwMjU4YSIsInY1RW52ZWxvcGVWZXJzaW9uIjoidjA0LjEwLjAzLW1sLWFuZHJvaWQiLCJ2NUVudmVsb3BlQnVpbGQiOiJ2MDQuMTAuMDMuMDQtYnVnZml4IiwidjVMaWNlbnNlIjoiNjQ2NjM3Nzk0IiwidjVCcmFuY2hUYXJnZXQiOjEyLCJlbmFibGVWNVJvdXRlcyI6dHJ1ZSwiZW5hYmxlTGVnYWN5Um91dGVzIjp0cnVlLCJjdXN0b21GbGFncyI6e319LCJkZXgiOnsiZW5hYmxlZCI6ZmFsc2V9fQ==",
-  "signature": "MEQCID9sMGlJEXc9rZNHyGLdfpHxvkwLuxAEuiRC3Mgl31UbAiA3qsuiD4XKo5k26QI4Jpk4tk5ijJniW/foYF+vntENCA==",
+  "patchVersion": 2,
+  "payloadBase64": "eyJzY2hlbWFWZXJzaW9uIjoxLCJwYXRjaFZlcnNpb24iOjIsIm1pbkhvc3RBcGlWZXJzaW9uIjoxLCJtYXhIb3N0QXBpVmVyc2lvbiI6MCwiZm9yY2VCdWlsdEluIjpmYWxzZSwicGF0Y2hUYWciOiJ2MiIsInB1Ymxpc2hlZEF0IjoiMjAyNi0xMi0wMlQxMjoyMToyN1oiLCJub3RlcyI6IkhvdGZpeCB2MjogUmVtb3RlIERFWCBwbGF5YmFjayByZWNvdmVyeSB2aWEgTWVkdXNhIFY1IGZpZWxkMjE9MzEyLCBjbGVhbiBhbm9ueW1vdXMgZGV2aWNlIHJlZ2lzdHJhdGlvbiAodHQtZGF0YT1hKSwgcHJlbG9hZC92MSArIHZpZGVvX3RhYiArIG11bHRpX3ZpZGVvX21vZGVsL3YxLiIsImNvbmZpZyI6eyJ2NVBsYXllckVuZHBvaW50cyI6WyJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmViLmZxbm92ZWwuY29tL25vdmVsL3BsYXllci9tdWx0aV92aWRlb19tb2RlbC9wbGF5ZXIvdjEiLCJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmVhLmZxbm92ZWwuY29tL25vdmVsL3BsYXllci9tdWx0aV92aWRlb19tb2RlbC9wbGF5ZXIvdjEiXSwidjVWaWRlb1RhYkVuZHBvaW50cyI6WyJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmViLmZxbm92ZWwuY29tL3JlYWRpbmcvYm9va2FwaS92aWRlb190YWIvbXVsdGlfdmlkZW9fbW9kZWwvdjEvIiwiaHR0cHM6Ly9hcGk1LW5vcm1hbC1zaW5mb25saW5lYS5mcW5vdmVsLmNvbS9yZWFkaW5nL2Jvb2thcGkvdmlkZW9fdGFiL211bHRpX3ZpZGVvX21vZGVsL3YxLyJdLCJwbGF5YmFja0FwaUJhc2VzIjpbImh0dHBzOi8vYXBpNS1ub3JtYWwtc2luZm9ubGluZWIuZnFub3ZlbC5jb20vbm92ZWwvcGxheWVyL211bHRpX3ZpZGVvX21vZGVsL3YxLyIsImh0dHBzOi8vYXBpNS1ub3JtYWwtbGYuZnFub3ZlbC5jb20vbm92ZWwvcGxheWVyL211bHRpX3ZpZGVvX21vZGVsL3YxLyJdLCJvZmZpY2lhbFBsYXliYWNrQXBpQmFzZXMiOlsiaHR0cHM6Ly9hcGk1LW5vcm1hbC1zaW5mb25saW5lYS5mcW5vdmVsLmNvbS9ub3ZlbC9wbGF5ZXIvdmlkZW9fbW9kZWwvdjEvIiwiaHR0cHM6Ly9hcGk1LW5vcm1hbC1zaW5mb25saW5lYi5mcW5vdmVsLmNvbS9ub3ZlbC9wbGF5ZXIvdmlkZW9fbW9kZWwvdjEvIl0sInJlZ2lzdGVyVXJsIjoiaHR0cHM6Ly9sb2c1LWFwcGxvZy1sZi5mcW5vdmVsLmNvbS9zZXJ2aWNlLzIvZGV2aWNlX3JlZ2lzdGVyLz90dF9kYXRhPWEmY3JvbmV0X3ZlcnNpb249OGQ0MGY4MzNfMjAyNi0wMy0wMyZ0dG5ldF92ZXJzaW9uPTQuMi4yNDMuMzEtZG91eWluJnVzZV9zdG9yZV9yZWdpb25fY29va2llPTEiLCJhY3RpdmF0ZVVybEJhc2UiOiJodHRwczovL2xvZzUtYXBwbG9nLWxmLmZxbm92ZWwuY29tL3NlcnZpY2UvMi9hcHBfYWxlcnRfY2hlY2svIiwicHJpbWFyeUFpZCI6IjE5NjciLCJwcmltYXJ5QXBwTmFtZSI6Im5vdmVsYXBwIiwiYmFja3VwQWlkIjoiNTg1NDc4IiwiYmFja3VwQXBwTmFtZSI6Im5vdmVscmVhZCIsIm9mZmljaWFsQWlkIjoiODY2MiIsIm9mZmljaWFsQXBwTmFtZSI6Im5vdmVscmVhZCIsIm9mZmljaWFsVmVyc2lvbkNvZGUiOiI3NDUzMiIsIm9mZmljaWFsVmVyc2lvbk5hbWUiOiI3LjQuNS4zMiIsIm9mZmljaWFsQ2hhbm5lbCI6InVwZGF0ZV82NCIsInY1RW52ZWxvcGVWZXJzaW9uIjoidjA0LjEwLjAzLW1sLWFuZHJvaWQiLCJ2NUVudmVsb3BlQnVpbGQiOiJ2MDQuMTAuMDMuMDQtYnVnZml4IiwidjVMaWNlbnNlIjoiNjQ2NjM3Nzk0IiwidjVCcmFuY2hUYXJnZXQiOjEyLCJlbmFibGVWNVJvdXRlcyI6dHJ1ZSwiZW5hYmxlTGVnYWN5Um91dGVzIjp0cnVlLCJjdXN0b21GbGFncyI6e319LCJkZXgiOnsiZW5hYmxlZCI6dHJ1ZSwiZW50cnlDbGFzcyI6ImNvbS5sdW9iby5ob25nZ3VvLnBhdGNoLkhvdGZpeEhvbmdndW9FbmdpbmUiLCJzaGEyNTYiOiJkNWY0MGVkNTk0Mzk4MjI2NDgzMzhjOGNjY2ZiZWViYWViYzEyYTdhNjkzZDhkMzdkMmY1NWRjYzQ2YzU5NWE5Iiwic2l6ZUJ5dGVzIjo2ODYwOCwibWlycm9ycyI6WyJodHRwczovL2NuYi5jb29sL2x1b2JvLWFwcHMvbHVvYm8taG9uZ2d1by1ob3RmaXgvLS9naXQvcmF3L3YyL2Rpc3QvaG9uZ2d1by1wYXRjaC5kZXgiLCJodHRwczovL2Zhc3RseS5qc2RlbGl2ci5uZXQvZ2gvbG95aWhhby9sdW9iby1ob25nZ3VvLWhvdGZpeEB2Mi9kaXN0L2hvbmdndW8tcGF0Y2guZGV4IiwiaHR0cHM6Ly90ZXN0aW5nY2YuanNkZWxpdnIubmV0L2doL2xveWloYW8vbHVvYm8taG9uZ2d1by1ob3RmaXhAdjIvZGlzdC9ob25nZ3VvLXBhdGNoLmRleCIsImh0dHBzOi8vY2RuLmpzZGVsaXZyLm5ldC9naC9sb3lpaGFvL2x1b2JvLWhvbmdndW8taG90Zml4QHYyL2Rpc3QvaG9uZ2d1by1wYXRjaC5kZXgiLCJodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vbG95aWhhby9sdW9iby1ob25nZ3VvLWhvdGZpeC92Mi9kaXN0L2hvbmdndW8tcGF0Y2guZGV4Il19fQ==",
+  "signature": "MEUCIF8kqUEl7ksoCQxxXYjZoixwjLX4TnKT6+WBDW9gWWM8AiEA+IanGfxwnQ6jiKjBVq5ZSpvXFDDT1UndgeBH/ffqInA=",
   "_readablePreview": {
     "schemaVersion": 1,
-    "patchVersion": 1,
+    "patchVersion": 2,
     "minHostApiVersion": 1,
     "maxHostApiVersion": 0,
     "forceBuiltIn": false,
-    "patchTag": "v1",
-    "publishedAt": "2026-12-02T11:45:45Z",
-    "notes": "Baseline Hongguo hotfix manifest (config-only pass-through).",
+    "patchTag": "v2",
+    "publishedAt": "2026-12-02T12:21:27Z",
+    "notes": "Hotfix v2: Remote DEX playback recovery via Medusa V5 field21=312, clean anonymous device registration (tt-data=a), preload/v1 + video_tab + multi_video_model/v1.",
     "config": {
       "v5PlayerEndpoints": [
         "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/player/v1",
@@ -37,9 +37,9 @@
       "backupAppName": "novelread",
       "officialAid": "8662",
       "officialAppName": "novelread",
-      "officialVersionCode": "74332",
-      "officialVersionName": "7.4.3.32",
-      "officialChannel": "69310258a",
+      "officialVersionCode": "74532",
+      "officialVersionName": "7.4.5.32",
+      "officialChannel": "update_64",
       "v5EnvelopeVersion": "v04.10.03-ml-android",
       "v5EnvelopeBuild": "v04.10.03.04-bugfix",
       "v5License": "646637794",
@@ -49,7 +49,17 @@
       "customFlags": {}
     },
     "dex": {
-      "enabled": false
+      "enabled": true,
+      "entryClass": "com.luobo.hongguo.patch.HotfixHongguoEngine",
+      "sha256": "d5f40ed59439822648338c8cccfbeebaebc12a7a693d8d37d2f55dcc46c595a9",
+      "sizeBytes": 68608,
+      "mirrors": [
+        "https://cnb.cool/luobo-apps/luobo-hongguo-hotfix/-/git/raw/v2/dist/hongguo-patch.dex",
+        "https://fastly.jsdelivr.net/gh/loyihao/luobo-hongguo-hotfix@v2/dist/hongguo-patch.dex",
+        "https://testingcf.jsdelivr.net/gh/loyihao/luobo-hongguo-hotfix@v2/dist/hongguo-patch.dex",
+        "https://cdn.jsdelivr.net/gh/loyihao/luobo-hongguo-hotfix@v2/dist/hongguo-patch.dex",
+        "https://raw.githubusercontent.com/loyihao/luobo-hongguo-hotfix/v2/dist/hongguo-patch.dex"
+      ]
     }
   }
 }
