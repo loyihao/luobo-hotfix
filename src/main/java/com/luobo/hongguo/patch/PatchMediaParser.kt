@@ -23,18 +23,23 @@ internal object PatchMediaParser {
         "4dd4c2e6b83162090e52b3c7a6733ba41cb2462b829ab58a196b39db57177524f49baf7f08e8d68d26a72e37c1a95a2f1f05a51892aef2949732b62a38aadd58"
     )
     private val UNSUPPORTED_CODECS = setOf("bytevc2", "bvc2")
-    private val EXPIRE_PARAM_REGEX = Regex("""(?:^|[?&])x-expires=(\d+)""")
+    private val EXPIRE_PARAM_REGEX = Regex("""[?&](?:x-expires|expires|url_expire|expire_time)=(\d{10,13})""", RegexOption.IGNORE_CASE)
+    private val TOS_HEX_PATH_EXPIRY_REGEX = Regex("""/[0-9a-fA-F]{32}/([0-9a-fA-F]{8})(?=/|$)""")
+    private const val DEFAULT_FALLBACK_UA =
+        "com.phoenix.read/74532 (Linux; U; Android 12; zh_CN_#Hans; PGT-AN10; Build/V417IR;tt-ok/3.12.13.20)"
 
     fun parseBatchData(
         dataJson: JSONObject,
         requestedVids: List<String>,
         primaryVid: String,
         host: HongguoHostBridge,
-        cancelToken: Any?
+        cancelToken: Any?,
+        fallbackUserAgent: String = DEFAULT_FALLBACK_UA
     ): Map<String, HongguoBridgeVideoModel> {
         val out = LinkedHashMap<String, HongguoBridgeVideoModel>()
         val entries = dataJson.optJSONObject("video_model_data")
             ?: dataJson.optJSONObject("1004")
+            ?: dataJson.optJSONObject("video_model_map")
             ?: dataJson
 
         for (vid in requestedVids) {
@@ -52,7 +57,8 @@ internal object PatchMediaParser {
                 expireHintSec = expireHintSec,
                 host = host,
                 cancelToken = cancelToken,
-                allowFallbackFollowup = (vid == primaryVid)
+                allowFallbackFollowup = (vid == primaryVid),
+                fallbackUserAgent = fallbackUserAgent
             )?.let { parsed ->
                 if (parsed.candidates.isNotEmpty()) {
                     out[vid] = parsed
@@ -68,7 +74,8 @@ internal object PatchMediaParser {
         expireHintSec: Long,
         host: HongguoHostBridge,
         cancelToken: Any?,
-        allowFallbackFollowup: Boolean
+        allowFallbackFollowup: Boolean,
+        fallbackUserAgent: String
     ): HongguoBridgeVideoModel? {
         val nowMs = host.nowMs()
         val durationSec = modelJson.optDouble("video_duration", 0.0)
@@ -96,7 +103,7 @@ internal object PatchMediaParser {
                             method = "GET",
                             url = probeUrl,
                             headers = mapOf(
-                                "User-Agent" to "com.phoenix.read/74532 (Linux; U; Android 12; zh_CN_#Hans; PGT-AN10; Build/V417IR;tt-ok/3.12.13.20)",
+                                "User-Agent" to fallbackUserAgent.ifBlank { DEFAULT_FALLBACK_UA },
                                 "Accept" to "application/json"
                             ),
                             connectTimeoutMs = 4_000L,
@@ -241,15 +248,20 @@ internal object PatchMediaParser {
     }
 
     private fun resolveUrlExpiry(url: String, fallbackMs: Long, nowMs: Long): Long {
-        val match = EXPIRE_PARAM_REGEX.find(url)
-        val expSec = match?.groupValues?.getOrNull(1)?.toLongOrNull()
-        return if (expSec != null && expSec > 1_000_000_000L) {
-            expSec * 1000L
-        } else if (fallbackMs > nowMs) {
-            fallbackMs
-        } else {
-            nowMs + 5 * 60_000L
-        }
+        val rawParam = EXPIRE_PARAM_REGEX.find(url)?.groupValues?.getOrNull(1)?.toLongOrNull()
+        val paramMs = normalizeEpochMs(rawParam)
+        if (paramMs > 0L) return paramMs
+        val hexSec = TOS_HEX_PATH_EXPIRY_REGEX.find(url)?.groupValues?.getOrNull(1)?.toLongOrNull(16)
+        val hexMs = normalizeEpochMs(hexSec)
+        if (hexMs > 0L) return hexMs
+        return if (fallbackMs > nowMs) fallbackMs else nowMs + 5 * 60_000L
+    }
+
+    private fun normalizeEpochMs(rawEpoch: Long?): Long {
+        if (rawEpoch == null || rawEpoch <= 0L) return 0L
+        val ms = if (rawEpoch < 10_000_000_000L) rawEpoch * 1000L else rawEpoch
+        val sec = ms / 1000L
+        return if (sec in 1_577_836_800L..4_102_444_800L) ms else 0L
     }
 
     private fun unescapeUrl(raw: String): String = raw

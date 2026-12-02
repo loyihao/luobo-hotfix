@@ -122,11 +122,13 @@ internal object V5WireCodec {
         field21: Int = 312,
         license: String = "646637794",
         envVersion: String = "v04.10.03-ml-android",
-        envBuild: String = "v04.10.03.04-bugfix"
+        envBuild: String = "v04.10.03.04-bugfix",
+        branchTarget: Int = 12
     ): SignedResult {
         val ts = (nowMs / 1000L).toInt()
         val bodyMd5 = md5(bodyBytes ?: ByteArray(0))
         val cleanBase = baseUrl.substringBefore('?')
+        val targetBranch = branchTarget.coerceIn(0, 15)
 
         for (offset in 0..1023) {
             val ticket = nowMs + offset
@@ -134,7 +136,7 @@ internal object V5WireCodec {
             fullValues["_rticket"] = ticket.toString()
             val queryStr = encodeQuery(fullValues)
             val querySm3 = sm3(queryStr.toByteArray(Charsets.UTF_8))
-            if ((iv(querySm3, bodyMd5, ts) and 15) != 12) continue
+            if ((iv(querySm3, bodyMd5, ts) and 15) != targetBranch) continue
 
             val f13 = hashF13(querySm3, bodyMd5, ts)
             val headers = LinkedHashMap<String, String>()
@@ -155,7 +157,7 @@ internal object V5WireCodec {
             }
             return SignedResult(url = "$cleanBase?$queryStr", headers = headers)
         }
-        throw IllegalStateException("V5 branch 12 not found within 1024 tickets")
+        throw IllegalStateException("V5 branch $targetBranch not found within 1024 tickets")
     }
 
     private fun medusaV5(
@@ -173,6 +175,8 @@ internal object V5WireCodec {
         val versionName = who["version_name"] ?: "7.4.5.32"
         val osVersion = who["os_version"] ?: "16"
         val deviceType = who["device_type"] ?: "25053RT47C"
+        val deviceBrand = who["device_brand"]?.takeIf { it.isNotEmpty() } ?: "Redmi"
+        val manufacturer = if (deviceBrand.equals("Redmi", ignoreCase = true)) "Xiaomi" else deviceBrand
         val channel = who["channel"] ?: "update_64"
         val flags = ByteArray(8)
 
@@ -188,9 +192,9 @@ internal object V5WireCodec {
             Field.Utf8(22, osVersion),
             Field.SInt(25, processStartedMs),
             Field.Utf8(30, deviceType),
-            Field.Utf8(31, "HONOR"),
+            Field.Utf8(31, deviceBrand),
             Field.Utf8(32, deviceType),
-            Field.Utf8(34, "HONOR")
+            Field.Utf8(34, manufacturer)
         )
         val env = encodeProto(
             Field.Utf8(6, envBuild),

@@ -21,6 +21,7 @@ internal object PatchDeviceRegistry {
     private const val TAG = "PatchDevReg"
     private const val REGISTER_TIMEOUT_MS = 6_000L
     private const val ROTATE_COOLDOWN_MS = 10_000L
+    private const val MAX_SESSION_AGE_MS = 12 * 3_600_000L
     private const val DEFAULT_REG_URL =
         "https://log5-applog-lf.fqnovel.com/service/2/device_register/?tt_data=a&cronet_version=8d40f833_2026-03-03&ttnet_version=4.2.243.31-douyin&use_store_region_cookie=1"
     private const val FALLBACK_REG_URL =
@@ -45,23 +46,26 @@ internal object PatchDeviceRegistry {
     @Volatile
     private var lastRotateMs: Long = 0L
 
+    private fun isFresh(session: DeviceSession, nowMs: Long): Boolean {
+        return session.registeredAtMs > 0L && (nowMs - session.registeredAtMs) < MAX_SESSION_AGE_MS
+    }
+
     fun ensureSession(host: HongguoHostBridge, forceRefresh: Boolean = false): DeviceSession? {
+        val nowMs = host.nowMs()
         if (!forceRefresh) {
-            cachedSession?.let { return it }
-            loadFromPrefs(host)?.let { loaded ->
+            cachedSession?.takeIf { isFresh(it, nowMs) }?.let { return it }
+            loadFromPrefs(host)?.takeIf { isFresh(it, nowMs) }?.let { loaded ->
                 cachedSession = loaded
                 return loaded
             }
         }
         synchronized(lock) {
-            if (!forceRefresh) {
-                cachedSession?.let { return it }
-                loadFromPrefs(host)?.let { loaded ->
-                    cachedSession = loaded
-                    return loaded
-                }
+            val checkNow = host.nowMs()
+            val fallbackCandidate = cachedSession ?: loadFromPrefs(host)?.also { cachedSession = it }
+            if (!forceRefresh && fallbackCandidate != null && isFresh(fallbackCandidate, checkNow)) {
+                return fallbackCandidate
             }
-            val reg = registerFresh(host) ?: return cachedSession
+            val reg = registerFresh(host) ?: return fallbackCandidate
             cachedSession = reg
             saveToPrefs(host, reg)
             return reg
@@ -168,21 +172,25 @@ internal object PatchDeviceRegistry {
         val payload = V5WireCodec.ttEncrypt(gzOut.toByteArray())
         val md5Stub = V5WireCodec.md5HexUpper(payload)
 
-        val regUrls = listOfNotNull(
-            cfg.registerUrl.takeIf { it.isNotBlank() },
-            DEFAULT_REG_URL,
-            FALLBACK_REG_URL
-        ).distinct()
+        val regUrls = ArrayList<String>(4).apply {
+            if (cfg.registerUrl.isNotBlank()) add(cfg.registerUrl)
+            if (!contains(DEFAULT_REG_URL)) add(DEFAULT_REG_URL)
+            if (!contains(FALLBACK_REG_URL)) add(FALLBACK_REG_URL)
+        }
+        val regAid = cfg.officialAid.ifBlank { "8662" }
+        val regUa = cfg.registerUserAgent.ifBlank {
+            "com.phoenix.read/$verCodeStr (Linux; U; Android 16; zh_CN; 25053RT47C; Build/BP2A.250605.031.A3)"
+        }
 
         for (regUrl in regUrls) {
             val req = HongguoHttpRequest(
                 method = "POST",
                 url = regUrl,
                 headers = linkedMapOf(
-                    "User-Agent" to "com.phoenix.read/$verCodeStr (Linux; U; Android 16; zh_CN; 25053RT47C; Build/BP2A.250605.031.A3)",
+                    "User-Agent" to regUa,
                     "Accept" to "application/json",
                     "log-encode-type" to "gzip",
-                    "x-ss-dp" to "8662",
+                    "x-ss-dp" to regAid,
                     "x-ss-req-ticket" to now.toString(),
                     "x-vc-bdturing-sdk-version" to "4.0.3.cn",
                     "lc" to "101",

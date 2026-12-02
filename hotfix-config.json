@@ -1,9 +1,9 @@
 {
-  "patchVersion": 2,
+  "patchVersion": 3,
   "forceBuiltIn": false,
   "dexEnabled": true,
   "dexEntryClass": "com.luobo.hongguo.patch.HotfixHongguoEngine",
-  "notes": "Hotfix v2: Remote DEX playback recovery via Medusa V5 field21=312, clean anonymous device registration (tt-data=a), preload/v1 + video_tab + multi_video_model/v1.",
+  "notes": "Hotfix v3: Config-driven endpoints/V5 parameters (customFlags v5PreloadEndpoints & v5Field21), 60s preload empty cooldown, 12h session refresh TTL, TOS hex path expiry, and R8 hardening.",
   "config": {
     "v5PlayerEndpoints": [
       "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/player/v1",
@@ -11,10 +11,13 @@
     ],
     "v5VideoTabEndpoints": [
       "https://api5-normal-sinfonlineb.fqnovel.com/reading/bookapi/video_tab/multi_video_model/v1/",
-      "https://api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/video_tab/multi_video_model/v1/"
+      "https://api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/video_tab/multi_video_model/v1/",
+      "https://reading.snssdk.com/reading/bookapi/video_tab/multi_video_model/v1/"
     ],
     "playbackApiBases": [
+      "https://api5-normal-sinfonlinea.fqnovel.com/novel/player/multi_video_model/v1/",
       "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/v1/",
+      "https://api5-normal-hl.fqnovel.com/novel/player/multi_video_model/v1/",
       "https://api5-normal-lf.fqnovel.com/novel/player/multi_video_model/v1/"
     ],
     "officialPlaybackApiBases": [
@@ -38,6 +41,9 @@
     "v5BranchTarget": 12,
     "enableV5Routes": true,
     "enableLegacyRoutes": true,
-    "customFlags": {}
+    "customFlags": {
+      "v5PreloadEndpoints": "https://reading.snssdk.com/novel/player/multi_video_model/preload/v1",
+      "v5Field21": "312"
+    }
   }
 }
