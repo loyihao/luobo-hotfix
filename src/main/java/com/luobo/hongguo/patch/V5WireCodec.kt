@@ -123,7 +123,8 @@ internal object V5WireCodec {
         license: String = "646637794",
         envVersion: String = "v04.10.03-ml-android",
         envBuild: String = "v04.10.03.04-bugfix",
-        branchTarget: Int = 12
+        branchTarget: Int = 12,
+        deviceManufacturer: String = ""
     ): SignedResult {
         val ts = (nowMs / 1000L).toInt()
         val bodyMd5 = md5(bodyBytes ?: ByteArray(0))
@@ -150,7 +151,8 @@ internal object V5WireCodec {
                 field21 = field21,
                 license = license,
                 envVersion = envVersion,
-                envBuild = envBuild
+                envBuild = envBuild,
+                deviceManufacturer = deviceManufacturer
             )
             if (bodyBytes != null) {
                 headers["x-ss-stub"] = md5HexUpper(bodyBytes)
@@ -168,15 +170,17 @@ internal object V5WireCodec {
         field21: Int,
         license: String,
         envVersion: String,
-        envBuild: String
+        envBuild: String,
+        deviceManufacturer: String
     ): String {
         val aid = who["aid"] ?: "8662"
         val did = who["device_id"] ?: ""
         val versionName = who["version_name"] ?: "7.4.5.32"
-        val osVersion = who["os_version"] ?: "16"
-        val deviceType = who["device_type"] ?: "25053RT47C"
+        val osVersion = who["os_version"] ?: "14"
+        val deviceType = who["device_type"] ?: "2311DRK48C"
         val deviceBrand = who["device_brand"]?.takeIf { it.isNotEmpty() } ?: "Redmi"
-        val manufacturer = if (deviceBrand.equals("Redmi", ignoreCase = true)) "Xiaomi" else deviceBrand
+        val manufacturer = deviceManufacturer.takeIf { it.isNotEmpty() }
+            ?: if (deviceBrand.equals("Redmi", ignoreCase = true)) "Xiaomi" else deviceBrand
         val channel = who["channel"] ?: "update_64"
         val flags = ByteArray(8)
 

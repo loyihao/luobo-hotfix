@@ -38,6 +38,8 @@ def main():
         cfg_root = json.load(f)
 
     patch_version = int(cfg_root["patchVersion"])
+    min_host_api_version = int(cfg_root.get("minHostApiVersion", 2))
+    max_host_api_version = int(cfg_root.get("maxHostApiVersion", 0))
     force_built_in = bool(cfg_root.get("forceBuiltIn", False))
     dex_enabled = bool(cfg_root.get("dexEnabled", False))
     dex_entry_class = cfg_root.get("dexEntryClass", "com.luobo.hongguo.patch.HotfixHongguoEngine")
@@ -68,8 +70,8 @@ def main():
     payload = {
         "schemaVersion": 1,
         "patchVersion": patch_version,
-        "minHostApiVersion": 1,
-        "maxHostApiVersion": 0,
+        "minHostApiVersion": min_host_api_version,
+        "maxHostApiVersion": max_host_api_version,
         "forceBuiltIn": force_built_in,
         "patchTag": patch_tag,
         "publishedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

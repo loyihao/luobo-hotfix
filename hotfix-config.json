@@ -1,10 +1,15 @@
 {
-  "patchVersion": 3,
+  "patchVersion": 4,
+  "minHostApiVersion": 2,
+  "maxHostApiVersion": 0,
   "forceBuiltIn": false,
   "dexEnabled": true,
   "dexEntryClass": "com.luobo.hongguo.patch.HotfixHongguoEngine",
-  "notes": "Hotfix v3: Config-driven endpoints/V5 parameters (customFlags v5PreloadEndpoints & v5Field21), 60s preload empty cooldown, 12h session refresh TTL, TOS hex path expiry, and R8 hardening.",
+  "notes": "Hotfix v4 (ABI v2): Clean strongly-typed config schema, dynamic per-device hardware fingerprint, 12h session TTL, multi-route V5 playback, and codec_type fallback.",
   "config": {
+    "v5PreloadEndpoints": [
+      "https://reading.snssdk.com/novel/player/multi_video_model/preload/v1"
+    ],
     "v5PlayerEndpoints": [
       "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/player/v1",
       "https://api5-normal-sinfonlinea.fqnovel.com/novel/player/multi_video_model/player/v1"
@@ -24,7 +29,18 @@
       "https://api5-normal-sinfonlinea.fqnovel.com/novel/player/video_model/v1/",
       "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/video_model/v1/"
     ],
+    "apiHosts": [
+      "https://api5-normal-sinfonlinea.fqnovel.com",
+      "https://api5-normal-sinfonlineb.fqnovel.com",
+      "https://api5-normal-sinfonlinec.fqnovel.com"
+    ],
+    "aiHosts": [
+      "https://api5-normal-lf.fqnovel.com",
+      "https://api5-normal-sinfonlinea.fqnovel.com"
+    ],
+    "webBaseUrl": "https://hongguoduanju.com",
     "registerUrl": "https://log5-applog-lf.fqnovel.com/service/2/device_register/?tt_data=a&cronet_version=8d40f833_2026-03-03&ttnet_version=4.2.243.31-douyin&use_store_region_cookie=1",
+    "fallbackRegisterUrl": "https://is.snssdk.com/service/2/device_register/?tt_data=a&cronet_version=8d40f833_2026-03-03&ttnet_version=4.2.243.31-douyin&use_store_region_cookie=1",
     "activateUrlBase": "https://log5-applog-lf.fqnovel.com/service/2/app_alert_check/",
     "primaryAid": "1967",
     "primaryAppName": "novelapp",
@@ -38,12 +54,11 @@
     "v5EnvelopeVersion": "v04.10.03-ml-android",
     "v5EnvelopeBuild": "v04.10.03.04-bugfix",
     "v5License": "646637794",
+    "v5Field21": 312,
     "v5BranchTarget": 12,
+    "sessionMaxAgeHours": 12,
     "enableV5Routes": true,
     "enableLegacyRoutes": true,
-    "customFlags": {
-      "v5PreloadEndpoints": "https://reading.snssdk.com/novel/player/multi_video_model/preload/v1",
-      "v5Field21": "312"
-    }
+    "customFlags": {}
   }
 }

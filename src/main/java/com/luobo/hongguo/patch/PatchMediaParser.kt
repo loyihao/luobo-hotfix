@@ -34,7 +34,10 @@ internal object PatchMediaParser {
         primaryVid: String,
         host: HongguoHostBridge,
         cancelToken: Any?,
-        fallbackUserAgent: String = DEFAULT_FALLBACK_UA
+        fallbackUserAgent: String = DEFAULT_FALLBACK_UA,
+        cookieHeader: String = "",
+        storeRegion: String = "cn-zj",
+        storeRegionSrc: String = "did"
     ): Map<String, HongguoBridgeVideoModel> {
         val out = LinkedHashMap<String, HongguoBridgeVideoModel>()
         val entries = dataJson.optJSONObject("video_model_data")
@@ -58,7 +61,10 @@ internal object PatchMediaParser {
                 host = host,
                 cancelToken = cancelToken,
                 allowFallbackFollowup = (vid == primaryVid),
-                fallbackUserAgent = fallbackUserAgent
+                fallbackUserAgent = fallbackUserAgent,
+                cookieHeader = cookieHeader,
+                storeRegion = storeRegion,
+                storeRegionSrc = storeRegionSrc
             )?.let { parsed ->
                 if (parsed.candidates.isNotEmpty()) {
                     out[vid] = parsed
@@ -75,7 +81,10 @@ internal object PatchMediaParser {
         host: HongguoHostBridge,
         cancelToken: Any?,
         allowFallbackFollowup: Boolean,
-        fallbackUserAgent: String
+        fallbackUserAgent: String,
+        cookieHeader: String,
+        storeRegion: String,
+        storeRegionSrc: String
     ): HongguoBridgeVideoModel? {
         val nowMs = host.nowMs()
         val durationSec = modelJson.optDouble("video_duration", 0.0)
@@ -98,14 +107,20 @@ internal object PatchMediaParser {
                     } else {
                         "${fallbackUrl}${sep}codec_type=$codecType"
                     }
+                    val headers = linkedMapOf(
+                        "User-Agent" to fallbackUserAgent.ifBlank { DEFAULT_FALLBACK_UA },
+                        "Accept" to "application/json",
+                        "Accept-Language" to "zh-CN,zh;q=0.9",
+                        "x-tt-store-region" to storeRegion,
+                        "x-tt-store-region-src" to storeRegionSrc
+                    ).apply {
+                        if (cookieHeader.isNotBlank()) put("Cookie", cookieHeader)
+                    }
                     val resp = host.executeHttp(
                         HongguoHttpRequest(
                             method = "GET",
                             url = probeUrl,
-                            headers = mapOf(
-                                "User-Agent" to fallbackUserAgent.ifBlank { DEFAULT_FALLBACK_UA },
-                                "Accept" to "application/json"
-                            ),
+                            headers = headers,
                             connectTimeoutMs = 4_000L,
                             readTimeoutMs = 5_000L,
                             callTimeoutMs = 6_000L

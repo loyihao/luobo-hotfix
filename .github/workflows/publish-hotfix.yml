@@ -103,3 +103,5 @@ jobs:
           else
             echo "CNB_GIT_TOKEN not set; skipped automatic CNB mirror push."
           fi
+
+          curl -fsSL --max-time 10 "https://purge.jsdelivr.net/gh/loyihao/luobo-hongguo-hotfix@main/dist/manifest.json" || true

@@ -11,19 +11,16 @@ import java.io.ByteArrayOutputStream
 import java.util.zip.GZIPOutputStream
 
 /**
- * Remote hot-loadable Hongguo playback plugin v3.
+ * Pure ABI-v2 remote Hongguo playback plugin (`v4`, `3.0.0`).
  *
- * Improvements over v2:
- * - Fully driven by [HongguoHotfixConfig] and `customFlags` (`v5PreloadEndpoints`, `v5Field21`, UAs)
- * - Implements [onConfigUpdated] and respects `enableV5Routes`
- * - Cooldown (60s after 2 consecutive empty/rejected responses) on throttled `preload/v1`
- * - 12h session freshness TTL in [PatchDeviceRegistry] + TOS hex expiry in [PatchMediaParser]
- * - Uses R8-safe collections (`ArrayList`) with zero experimental stdlib helpers
+ * - Consumes strongly-typed [HongguoHotfixConfig] directly (no customFlags workarounds)
+ * - Preserves authentic per-device sanitized fingerprint from host HardwareProfile
+ * - Honors `onConfigUpdated`, `enableV5Routes`, and `preload/v1` empty cooldown
  */
 class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
 
     override val pluginId: String = "hongguo_remote_patch"
-    override val pluginVersion: String = "2.1.0"
+    override val pluginVersion: String = "3.0.0"
     override val handlesPlayback: Boolean = true
     override val handlesDeviceSession: Boolean = false
 
@@ -34,27 +31,8 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
     private var preloadCooldownUntilMs: Long = 0L
 
     companion object {
-        private const val TAG = "EngineV3"
+        private const val TAG = "EngineV4"
         private const val PRELOAD_EMPTY_COOLDOWN_MS = 60_000L
-        private val DEFAULT_PRELOAD_URLS = listOf(
-            "https://reading.snssdk.com/novel/player/multi_video_model/preload/v1"
-        )
-        private val DEFAULT_VIDEO_TAB_URLS = listOf(
-            "https://api5-normal-sinfonlineb.fqnovel.com/reading/bookapi/video_tab/multi_video_model/v1/",
-            "https://api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/video_tab/multi_video_model/v1/",
-            "https://reading.snssdk.com/reading/bookapi/video_tab/multi_video_model/v1/"
-        )
-        private val DEFAULT_PRIMARY_MODEL_URLS = listOf(
-            "https://api5-normal-sinfonlinea.fqnovel.com/novel/player/multi_video_model/v1",
-            "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/v1",
-            "https://api5-normal-hl.fqnovel.com/novel/player/multi_video_model/v1",
-            "https://api5-normal-lf.fqnovel.com/novel/player/multi_video_model/v1"
-        )
-        private val DEFAULT_VIDEO_MODEL_URLS = listOf(
-            "https://api5-normal-sinfonlinea.fqnovel.com/novel/player/video_model/v1/",
-            "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/video_model/v1/"
-        )
-        private const val UA_PRELOAD = "okhttp/4.12.0"
     }
 
     override fun onInitialized() {
@@ -62,7 +40,7 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
         host.log(
             HongguoBridgeContract.LOG_INFO,
             TAG,
-            "HotfixHongguoEngine v$pluginVersion initialized (ver=${cfg.officialVersionCode}, branch=${cfg.v5BranchTarget}, field21=${resolveField21(cfg)})"
+            "HotfixHongguoEngine v$pluginVersion (ABI=$bridgeApiVersion) ready: ver=${cfg.officialVersionCode}, branch=${cfg.v5BranchTarget}, field21=${cfg.v5Field21}"
         )
     }
 
@@ -73,7 +51,7 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
         host.log(
             HongguoBridgeContract.LOG_INFO,
             TAG,
-            "Config refreshed: ver=${config.officialVersionCode}, branch=${config.v5BranchTarget}, field21=${resolveField21(config)}"
+            "Config refreshed: ver=${config.officialVersionCode}, branch=${config.v5BranchTarget}, field21=${config.v5Field21}"
         )
     }
 
@@ -100,8 +78,8 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
             }
         }
 
-        var session = PatchDeviceRegistry.ensureSession(host, false) ?: return emptyMap()
-        var resolved = resolveWithSession(cfg, session, primaryVid, batchVids, cancelToken)
+        val session = PatchDeviceRegistry.ensureSession(host, false) ?: return emptyMap()
+        val resolved = resolveWithSession(cfg, session, primaryVid, batchVids, cancelToken)
         if (resolved.isNotEmpty() || host.isCancelled(cancelToken)) {
             return resolved
         }
@@ -112,9 +90,7 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
             "⚠️ 首轮解析为空，轮换热更新播放设备身份重试 vid=$primaryVid"
         )
         val rotated = PatchDeviceRegistry.rotateOnce(host) ?: return emptyMap()
-        session = rotated
-        resolved = resolveWithSession(cfg, session, primaryVid, batchVids, cancelToken)
-        return resolved
+        return resolveWithSession(cfg, rotated, primaryVid, batchVids, cancelToken)
     }
 
     private fun resolveWithSession(
@@ -124,10 +100,8 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
         batchVids: List<String>,
         cancelToken: Any?
     ): Map<String, HongguoBridgeVideoModel> {
-        // 1. Primary: reading.snssdk.com preload/v1 (batch, level=4, dr_scene=preload) with 60s empty cooldown
         if (host.nowMs() >= preloadCooldownUntilMs) {
-            val preloadUrls = parseEndpointFlag(cfg.customFlags["v5PreloadEndpoints"])
-                .ifEmpty { DEFAULT_PRELOAD_URLS }
+            val preloadUrls = cfg.v5PreloadEndpoints.ifEmpty { HongguoHotfixConfig.DEFAULT_V5_PRELOAD_ENDPOINTS }
             for (preloadUrl in preloadUrls) {
                 if (host.isCancelled(cancelToken)) return emptyMap()
                 var wasEmpty = false
@@ -149,8 +123,7 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
         }
         if (host.isCancelled(cancelToken)) return emptyMap()
 
-        // 2. Fallback 1: GET video_tab/multi_video_model/v1/
-        val tabUrls = if (cfg.v5VideoTabEndpoints.isNotEmpty()) cfg.v5VideoTabEndpoints else DEFAULT_VIDEO_TAB_URLS
+        val tabUrls = cfg.v5VideoTabEndpoints.ifEmpty { HongguoHotfixConfig.DEFAULT_V5_VIDEO_TAB_ENDPOINTS }
         for (tabUrl in tabUrls) {
             if (host.isCancelled(cancelToken)) return emptyMap()
             tryVideoTabGet(tabUrl, cfg, session, primaryVid, cancelToken)?.let {
@@ -158,8 +131,8 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
             }
         }
 
-        // 3. Fallback 2: POST multi_video_model/v1 (without /player/ or dr_scene)
-        val primaryUrls = (if (cfg.playbackApiBases.isNotEmpty()) cfg.playbackApiBases else DEFAULT_PRIMARY_MODEL_URLS)
+        val primaryUrls = cfg.playbackApiBases
+            .ifEmpty { HongguoHotfixConfig.DEFAULT_PLAYBACK_API_BASES }
             .map { it.substringBefore('?').trimEnd('/') }
             .filter { it.isNotEmpty() }
             .distinct()
@@ -170,7 +143,6 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
             }
         }
 
-        // 4. Fallback 3: POST multi_video_model/player/v1 (if configured)
         for (playerUrl in cfg.v5PlayerEndpoints) {
             if (host.isCancelled(cancelToken)) return emptyMap()
             tryBatchModelPost("player_v1", playerUrl, cfg, session, batchVids, primaryVid, 3, "player", cancelToken)?.let {
@@ -178,8 +150,7 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
             }
         }
 
-        // 5. Fallback 4: POST video_model/v1/
-        val singleUrls = if (cfg.officialPlaybackApiBases.isNotEmpty()) cfg.officialPlaybackApiBases else DEFAULT_VIDEO_MODEL_URLS
+        val singleUrls = cfg.officialPlaybackApiBases.ifEmpty { HongguoHotfixConfig.DEFAULT_OFFICIAL_PLAYBACK_API_BASES }
         for (legacyUrl in singleUrls) {
             if (host.isCancelled(cancelToken)) return emptyMap()
             trySingleVideoModelPost(legacyUrl, cfg, session, primaryVid, cancelToken)?.let {
@@ -213,18 +184,13 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
                     put("video_platform", 1024)
                 }
             )
-            put(
-                "mixed_video_id_map",
-                JSONObject().apply {
-                    put("1004", JSONArray(batchVids))
-                }
-            )
+            put("mixed_video_id_map", JSONObject().put("1004", JSONArray(batchVids)))
             put("dr_scene", "preload")
         }
         val gzBody = gzipBytes(bodyJson.toString())
         val query = buildCommonQuery(session, cfg)
-        val signed = signWithConfig(endpoint, query, gzBody, cfg)
-        val preloadUa = cfg.customFlags["v5PreloadUserAgent"]?.ifBlank { null } ?: UA_PRELOAD
+        val signed = signWithConfig(endpoint, query, gzBody, session, cfg)
+        val preloadUa = cfg.v5PreloadUserAgent.ifBlank { HongguoHotfixConfig.DEFAULT_V5_PRELOAD_USER_AGENT }
         val headers = LinkedHashMap<String, String>(signed.headers).apply {
             put("User-Agent", preloadUa)
             put("Accept", "application/json")
@@ -247,7 +213,7 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
             ),
             cancelToken
         )
-        return parseResponse("preload/v1", resp, batchVids, primaryVid, resolvePlayerUa(cfg), cancelToken, onEmptyResponse)
+        return parseResponse("preload/v1", resp, batchVids, primaryVid, session, cfg, cancelToken, onEmptyResponse)
     }
 
     private fun tryVideoTabGet(
@@ -268,13 +234,10 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
             put("source", "0")
             put("from_video_id", "")
         }
-        val signed = signWithConfig(endpoint, query, null, cfg)
-        val verCode = cfg.officialVersionCode.ifBlank { "74532" }
-        val tabUa = cfg.customFlags["v5VideoTabUserAgent"]?.ifBlank { null }
-            ?: "com.phoenix.read/$verCode (Linux; U; Android 9; SM-N9860; Build/PQ3A.190705.10241111;tt-ok/3.12.13.20)"
+        val signed = signWithConfig(endpoint, query, null, session, cfg)
         val headers = LinkedHashMap<String, String>(signed.headers).apply {
             remove("x-ss-stub")
-            put("User-Agent", tabUa)
+            put("User-Agent", resolveTabUa(session, cfg))
             put("Accept", "application/json; charset=utf-8")
             put("Accept-Language", "zh-CN,zh;q=0.9")
             put("Cookie", session.cookieHeader)
@@ -292,7 +255,7 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
             ),
             cancelToken
         )
-        return parseResponse("video_tab", resp, listOf(primaryVid), primaryVid, resolvePlayerUa(cfg), cancelToken)
+        return parseResponse("video_tab", resp, listOf(primaryVid), primaryVid, session, cfg, cancelToken)
     }
 
     private fun tryBatchModelPost(
@@ -321,22 +284,16 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
                     put("video_platform", 1024)
                 }
             )
-            put(
-                "mixed_video_id_map",
-                JSONObject().apply {
-                    put("1004", JSONArray(batchVids))
-                }
-            )
+            put("mixed_video_id_map", JSONObject().put("1004", JSONArray(batchVids)))
             if (!drScene.isNullOrBlank()) {
                 put("dr_scene", drScene)
             }
         }
         val gzBody = gzipBytes(bodyJson.toString())
         val query = buildCommonQuery(session, cfg)
-        val signed = signWithConfig(endpoint, query, gzBody, cfg)
-        val playerUa = resolvePlayerUa(cfg)
+        val signed = signWithConfig(endpoint, query, gzBody, session, cfg)
         val headers = LinkedHashMap<String, String>(signed.headers).apply {
-            put("User-Agent", playerUa)
+            put("User-Agent", resolvePlayerUa(session, cfg))
             put("Accept", "application/json")
             put("Content-Encoding", "gzip")
             put("Cookie", session.cookieHeader)
@@ -357,7 +314,7 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
             ),
             cancelToken
         )
-        return parseResponse(routeTag, resp, batchVids, primaryVid, playerUa, cancelToken)
+        return parseResponse(routeTag, resp, batchVids, primaryVid, session, cfg, cancelToken)
     }
 
     private fun trySingleVideoModelPost(
@@ -388,10 +345,9 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
         }
         val gzBody = gzipBytes(bodyJson.toString())
         val query = buildCommonQuery(session, cfg)
-        val signed = signWithConfig(endpoint, query, gzBody, cfg)
-        val playerUa = resolvePlayerUa(cfg)
+        val signed = signWithConfig(endpoint, query, gzBody, session, cfg)
         val headers = LinkedHashMap<String, String>(signed.headers).apply {
-            put("User-Agent", playerUa)
+            put("User-Agent", resolvePlayerUa(session, cfg))
             put("Accept", "application/json")
             put("Content-Encoding", "gzip")
             put("Cookie", session.cookieHeader)
@@ -412,13 +368,14 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
             ),
             cancelToken
         )
-        return parseResponse("video_model", resp, listOf(primaryVid), primaryVid, playerUa, cancelToken)
+        return parseResponse("video_model", resp, listOf(primaryVid), primaryVid, session, cfg, cancelToken)
     }
 
     private fun signWithConfig(
         endpoint: String,
         query: Map<String, String>,
         body: ByteArray?,
+        session: PatchDeviceRegistry.DeviceSession,
         cfg: HongguoHotfixConfig
     ): V5WireCodec.SignedResult {
         return V5WireCodec.signV5(
@@ -426,29 +383,33 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
             values = query,
             bodyBytes = body,
             nowMs = host.nowMs(),
-            field21 = resolveField21(cfg),
-            license = cfg.v5License.ifBlank { "646637794" },
-            envVersion = cfg.v5EnvelopeVersion.ifBlank { "v04.10.03-ml-android" },
-            envBuild = cfg.v5EnvelopeBuild.ifBlank { "v04.10.03.04-bugfix" },
-            branchTarget = cfg.v5BranchTarget.coerceIn(0, 15)
+            field21 = cfg.v5Field21.coerceAtLeast(1),
+            license = cfg.v5License.ifBlank { HongguoHotfixConfig.DEFAULT_V5_LICENSE },
+            envVersion = cfg.v5EnvelopeVersion.ifBlank { HongguoHotfixConfig.DEFAULT_V5_ENVELOPE_VERSION },
+            envBuild = cfg.v5EnvelopeBuild.ifBlank { HongguoHotfixConfig.DEFAULT_V5_ENVELOPE_BUILD },
+            branchTarget = cfg.v5BranchTarget.coerceIn(0, 15),
+            deviceManufacturer = session.deviceManufacturer
         )
     }
 
-    private fun resolveField21(cfg: HongguoHotfixConfig): Int =
-        cfg.customFlags["v5Field21"]?.toIntOrNull()?.takeIf { it > 0 } ?: 312
-
-    private fun resolvePlayerUa(cfg: HongguoHotfixConfig): String {
-        if (cfg.playbackUserAgent.isNotBlank()) return cfg.playbackUserAgent
-        val verCode = cfg.officialVersionCode.ifBlank { "74532" }
-        return "com.phoenix.read/$verCode (Linux; U; Android 12; zh_CN_#Hans; PGT-AN10; Build/V417IR;tt-ok/3.12.13.20)"
+    private fun resolvePlayerUa(session: PatchDeviceRegistry.DeviceSession, cfg: HongguoHotfixConfig): String {
+        if (cfg.playbackUserAgent.isNotBlank() &&
+            cfg.playbackUserAgent != HongguoHotfixConfig.DEFAULT_PLAYBACK_USER_AGENT
+        ) {
+            return cfg.playbackUserAgent
+        }
+        val verCode = cfg.officialVersionCode.ifBlank { HongguoHotfixConfig.DEFAULT_OFFICIAL_VERSION_CODE }
+        return "com.phoenix.read/$verCode (Linux; U; Android ${session.osVersion}; zh_CN; ${session.deviceType}; Build/${session.buildToken};tt-ok/3.12.13.20)"
     }
 
-    private fun parseEndpointFlag(raw: String?): List<String> {
-        if (raw.isNullOrBlank()) return emptyList()
-        return raw.split(',', ';', '\n')
-            .map { it.trim() }
-            .filter { it.startsWith("http://") || it.startsWith("https://") }
-            .distinct()
+    private fun resolveTabUa(session: PatchDeviceRegistry.DeviceSession, cfg: HongguoHotfixConfig): String {
+        if (cfg.v5VideoTabUserAgent.isNotBlank() &&
+            cfg.v5VideoTabUserAgent != HongguoHotfixConfig.DEFAULT_V5_VIDEO_TAB_USER_AGENT
+        ) {
+            return cfg.v5VideoTabUserAgent
+        }
+        val verCode = cfg.officialVersionCode.ifBlank { HongguoHotfixConfig.DEFAULT_OFFICIAL_VERSION_CODE }
+        return "com.phoenix.read/$verCode (Linux; U; Android ${session.osVersion}; zh_CN; ${session.deviceType}; Build/${session.buildToken}; Cronet/TTNetVersion:8d40f833 2026-03-03 QuicVersion:21ac1950 2025-11-18)"
     }
 
     private fun parseResponse(
@@ -456,7 +417,8 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
         resp: com.luobo.hongguo.bridge.HongguoHttpResponse,
         batchVids: List<String>,
         primaryVid: String,
-        fallbackUserAgent: String,
+        session: PatchDeviceRegistry.DeviceSession,
+        cfg: HongguoHotfixConfig,
         cancelToken: Any?,
         onEmptyResponse: (() -> Unit)? = null
     ): Map<String, HongguoBridgeVideoModel>? {
@@ -481,7 +443,17 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
             return null
         }
         val data = root.optJSONObject("data") ?: return null
-        val parsed = PatchMediaParser.parseBatchData(data, batchVids, primaryVid, host, cancelToken, fallbackUserAgent)
+        val parsed = PatchMediaParser.parseBatchData(
+            dataJson = data,
+            requestedVids = batchVids,
+            primaryVid = primaryVid,
+            host = host,
+            cancelToken = cancelToken,
+            fallbackUserAgent = resolvePlayerUa(session, cfg),
+            cookieHeader = session.cookieHeader,
+            storeRegion = session.storeRegion,
+            storeRegionSrc = session.storeRegionSrc
+        )
         if (parsed.containsKey(primaryVid)) {
             host.log(
                 HongguoBridgeContract.LOG_INFO,
@@ -496,11 +468,11 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
         session: PatchDeviceRegistry.DeviceSession,
         cfg: HongguoHotfixConfig
     ): LinkedHashMap<String, String> {
-        val aid = cfg.officialAid.ifBlank { "8662" }
-        val appName = cfg.officialAppName.ifBlank { "novelread" }
-        val verCode = cfg.officialVersionCode.ifBlank { "74532" }
-        val verName = cfg.officialVersionName.ifBlank { "7.4.5.32" }
-        val channel = cfg.officialChannel.ifBlank { "update_64" }
+        val aid = cfg.officialAid.ifBlank { HongguoHotfixConfig.DEFAULT_OFFICIAL_AID }
+        val appName = cfg.officialAppName.ifBlank { HongguoHotfixConfig.DEFAULT_OFFICIAL_APP_NAME }
+        val verCode = cfg.officialVersionCode.ifBlank { HongguoHotfixConfig.DEFAULT_OFFICIAL_VERSION_CODE }
+        val verName = cfg.officialVersionName.ifBlank { HongguoHotfixConfig.DEFAULT_OFFICIAL_VERSION_NAME }
+        val channel = cfg.officialChannel.ifBlank { HongguoHotfixConfig.DEFAULT_OFFICIAL_CHANNEL }
         return linkedMapOf(
             "aid" to aid,
             "app_name" to appName,
@@ -512,13 +484,22 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
             "ssmix" to "a",
             "channel" to channel,
             "device_platform" to "android",
-            "device_type" to "25053RT47C",
-            "device_brand" to "Redmi",
-            "os_version" to "16",
-            "os_api" to "36",
+            "device_type" to session.deviceType,
+            "device_brand" to session.deviceBrand,
+            "os_version" to session.osVersion,
+            "os_api" to session.osApi.toString(),
+            "resolution" to session.resolutionStar,
+            "dpi" to session.dpi.toString(),
             "ac" to "wifi",
             "language" to "zh",
-            "host_abi" to "arm64-v8a",
+            "host_abi" to session.hostAbi,
+            "dragon_device_type" to session.dragonDeviceType,
+            "pv_player" to verCode,
+            "compliance_status" to "0",
+            "need_personal_recommend" to "1",
+            "player_so_load" to "1",
+            "is_android_pad_screen" to if (session.dragonDeviceType == "pad") "1" else "0",
+            "rom_version" to "${session.buildToken}+release-keys",
             "iid" to session.installId,
             "cdid" to session.cdid,
             "device_id" to session.deviceId
