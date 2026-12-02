@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "patchVersion": 1,
+  "payloadBase64": "eyJzY2hlbWFWZXJzaW9uIjoxLCJwYXRjaFZlcnNpb24iOjEsIm1pbkhvc3RBcGlWZXJzaW9uIjoxLCJtYXhIb3N0QXBpVmVyc2lvbiI6MCwiZm9yY2VCdWlsdEluIjpmYWxzZSwicGF0Y2hUYWciOiJ2MSIsInB1Ymxpc2hlZEF0IjoiMjAyNi0xMi0wMlQxMTo0NTo0NVoiLCJub3RlcyI6IkJhc2VsaW5lIEhvbmdndW8gaG90Zml4IG1hbmlmZXN0IChjb25maWctb25seSBwYXNzLXRocm91Z2gpLiIsImNvbmZpZyI6eyJ2NVBsYXllckVuZHBvaW50cyI6WyJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmViLmZxbm92ZWwuY29tL25vdmVsL3BsYXllci9tdWx0aV92aWRlb19tb2RlbC9wbGF5ZXIvdjEiLCJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmVhLmZxbm92ZWwuY29tL25vdmVsL3BsYXllci9tdWx0aV92aWRlb19tb2RlbC9wbGF5ZXIvdjEiXSwidjVWaWRlb1RhYkVuZHBvaW50cyI6WyJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmViLmZxbm92ZWwuY29tL3JlYWRpbmcvYm9va2FwaS92aWRlb190YWIvbXVsdGlfdmlkZW9fbW9kZWwvdjEvIiwiaHR0cHM6Ly9hcGk1LW5vcm1hbC1zaW5mb25saW5lYS5mcW5vdmVsLmNvbS9yZWFkaW5nL2Jvb2thcGkvdmlkZW9fdGFiL211bHRpX3ZpZGVvX21vZGVsL3YxLyJdLCJwbGF5YmFja0FwaUJhc2VzIjpbImh0dHBzOi8vYXBpNS1ub3JtYWwtc2luZm9ubGluZWIuZnFub3ZlbC5jb20vbm92ZWwvcGxheWVyL211bHRpX3ZpZGVvX21vZGVsL3YxLyIsImh0dHBzOi8vYXBpNS1ub3JtYWwtbGYuZnFub3ZlbC5jb20vbm92ZWwvcGxheWVyL211bHRpX3ZpZGVvX21vZGVsL3YxLyJdLCJvZmZpY2lhbFBsYXliYWNrQXBpQmFzZXMiOlsiaHR0cHM6Ly9hcGk1LW5vcm1hbC1zaW5mb25saW5lYS5mcW5vdmVsLmNvbS9ub3ZlbC9wbGF5ZXIvdmlkZW9fbW9kZWwvdjEvIiwiaHR0cHM6Ly9hcGk1LW5vcm1hbC1zaW5mb25saW5lYi5mcW5vdmVsLmNvbS9ub3ZlbC9wbGF5ZXIvdmlkZW9fbW9kZWwvdjEvIl0sInJlZ2lzdGVyVXJsIjoiaHR0cHM6Ly9sb2c1LWFwcGxvZy1sZi5mcW5vdmVsLmNvbS9zZXJ2aWNlLzIvZGV2aWNlX3JlZ2lzdGVyLz90dF9kYXRhPWEmY3JvbmV0X3ZlcnNpb249OGQ0MGY4MzNfMjAyNi0wMy0wMyZ0dG5ldF92ZXJzaW9uPTQuMi4yNDMuMzEtZG91eWluJnVzZV9zdG9yZV9yZWdpb25fY29va2llPTEiLCJhY3RpdmF0ZVVybEJhc2UiOiJodHRwczovL2xvZzUtYXBwbG9nLWxmLmZxbm92ZWwuY29tL3NlcnZpY2UvMi9hcHBfYWxlcnRfY2hlY2svIiwicHJpbWFyeUFpZCI6IjE5NjciLCJwcmltYXJ5QXBwTmFtZSI6Im5vdmVsYXBwIiwiYmFja3VwQWlkIjoiNTg1NDc4IiwiYmFja3VwQXBwTmFtZSI6Im5vdmVscmVhZCIsIm9mZmljaWFsQWlkIjoiODY2MiIsIm9mZmljaWFsQXBwTmFtZSI6Im5vdmVscmVhZCIsIm9mZmljaWFsVmVyc2lvbkNvZGUiOiI3NDMzMiIsIm9mZmljaWFsVmVyc2lvbk5hbWUiOiI3LjQuMy4zMiIsIm9mZmljaWFsQ2hhbm5lbCI6IjY5MzEwMjU4YSIsInY1RW52ZWxvcGVWZXJzaW9uIjoidjA0LjEwLjAzLW1sLWFuZHJvaWQiLCJ2NUVudmVsb3BlQnVpbGQiOiJ2MDQuMTAuMDMuMDQtYnVnZml4IiwidjVMaWNlbnNlIjoiNjQ2NjM3Nzk0IiwidjVCcmFuY2hUYXJnZXQiOjEyLCJlbmFibGVWNVJvdXRlcyI6dHJ1ZSwiZW5hYmxlTGVnYWN5Um91dGVzIjp0cnVlLCJjdXN0b21GbGFncyI6e319LCJkZXgiOnsiZW5hYmxlZCI6ZmFsc2V9fQ==",
+  "signature": "MEQCID9sMGlJEXc9rZNHyGLdfpHxvkwLuxAEuiRC3Mgl31UbAiA3qsuiD4XKo5k26QI4Jpk4tk5ijJniW/foYF+vntENCA==",
+  "_readablePreview": {
+    "schemaVersion": 1,
+    "patchVersion": 1,
+    "minHostApiVersion": 1,
+    "maxHostApiVersion": 0,
+    "forceBuiltIn": false,
+    "patchTag": "v1",
+    "publishedAt": "2026-12-02T11:45:45Z",
+    "notes": "Baseline Hongguo hotfix manifest (config-only pass-through).",
+    "config": {
+      "v5PlayerEndpoints": [
+        "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/player/v1",
+        "https://api5-normal-sinfonlinea.fqnovel.com/novel/player/multi_video_model/player/v1"
+      ],
+      "v5VideoTabEndpoints": [
+        "https://api5-normal-sinfonlineb.fqnovel.com/reading/bookapi/video_tab/multi_video_model/v1/",
+        "https://api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/video_tab/multi_video_model/v1/"
+      ],
+      "playbackApiBases": [
+        "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/v1/",
+        "https://api5-normal-lf.fqnovel.com/novel/player/multi_video_model/v1/"
+      ],
+      "officialPlaybackApiBases": [
+        "https://api5-normal-sinfonlinea.fqnovel.com/novel/player/video_model/v1/",
+        "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/video_model/v1/"
+      ],
+      "registerUrl": "https://log5-applog-lf.fqnovel.com/service/2/device_register/?tt_data=a&cronet_version=8d40f833_2026-03-03&ttnet_version=4.2.243.31-douyin&use_store_region_cookie=1",
+      "activateUrlBase": "https://log5-applog-lf.fqnovel.com/service/2/app_alert_check/",
+      "primaryAid": "1967",
+      "primaryAppName": "novelapp",
+      "backupAid": "585478",
+      "backupAppName": "novelread",
+      "officialAid": "8662",
+      "officialAppName": "novelread",
+      "officialVersionCode": "74332",
+      "officialVersionName": "7.4.3.32",
+      "officialChannel": "69310258a",
+      "v5EnvelopeVersion": "v04.10.03-ml-android",
+      "v5EnvelopeBuild": "v04.10.03.04-bugfix",
+      "v5License": "646637794",
+      "v5BranchTarget": 12,
+      "enableV5Routes": true,
+      "enableLegacyRoutes": true,
+      "customFlags": {}
+    },
+    "dex": {
+      "enabled": false
+    }
+  }
+}
