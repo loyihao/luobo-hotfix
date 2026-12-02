@@ -18,7 +18,7 @@ import java.nio.charset.StandardCharsets
 class HotfixFanqieEngine : BaseFanqieNovelPlugin() {
 
     override val pluginId: String = "fanqie_remote_patch"
-    override val pluginVersion: String = "1.0.1"
+    override val pluginVersion: String = "1.0.2"
     override val handlesCatalog: Boolean = true
     override val handlesContent: Boolean = true
 
@@ -68,12 +68,17 @@ class HotfixFanqieEngine : BaseFanqieNovelPlugin() {
                     ),
                     cancelToken = cancelToken
                 )
-                if (!resp.isSuccessful) continue
-                val parsed = FanqiePatchProtocol.parseBookMallTabResponse(resp.bodyStringUtf8())
+                if (!resp.isSuccessful) {
+                    host.log(HotfixBridgeContract.LOG_WARN, TAG, "bookmall HTTP=${resp.code} host=$apiHost err=${resp.errorMessage}")
+                    continue
+                }
+                val bodyStr = resp.bodyStringUtf8()
+                val parsed = FanqiePatchProtocol.parseBookMallTabResponse(bodyStr)
                 if (parsed.isNotEmpty()) {
                     parsed.forEach { if (seenTitles.add(it.title)) collected.add(it) }
                     return
                 }
+                host.log(HotfixBridgeContract.LOG_WARN, TAG, "bookmall empty sections host=$apiHost tab=$tabType body=${bodyStr.take(160)}")
             }
         }
         fetchTab("2", "0")
@@ -106,9 +111,14 @@ class HotfixFanqieEngine : BaseFanqieNovelPlugin() {
                 ),
                 cancelToken = cancelToken
             )
-            if (!resp.isSuccessful) continue
-            val parsed = FanqiePatchProtocol.parseSearchTabResponse(resp.bodyStringUtf8())
-            if (parsed.isNotEmpty() || resp.bodyBytes.isNotEmpty()) return parsed
+            if (!resp.isSuccessful) {
+                host.log(HotfixBridgeContract.LOG_WARN, TAG, "search HTTP=${resp.code} host=$apiHost err=${resp.errorMessage}")
+                continue
+            }
+            val bodyStr = resp.bodyStringUtf8()
+            val parsed = FanqiePatchProtocol.parseSearchTabResponse(bodyStr)
+            if (parsed.isNotEmpty()) return parsed
+            host.log(HotfixBridgeContract.LOG_WARN, TAG, "search empty host=$apiHost body=${bodyStr.take(160)}")
         }
         return emptyList()
     }

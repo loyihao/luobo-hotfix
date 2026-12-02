@@ -1,12 +1,12 @@
 {
   "pluginId": "fanqie",
-  "patchVersion": 2,
+  "patchVersion": 3,
   "minHostApiVersion": 3,
   "maxHostApiVersion": 0,
   "forceBuiltIn": false,
   "dexEnabled": true,
   "dexEntryClass": "com.luobo.fanqie.patch.HotfixFanqieEngine",
-  "notes": "Fanqie v2 (ABI v3): GZIP-compressed ttEncrypt body + gzip/sdk headers for device_register.",
+  "notes": "Fanqie v3 (ABI v3): Fix pre-digested Argus Simon key (SM3(dragon+F281616F+dragon)=fc78e0a9...) and improve gateway failover logging.",
   "config": {
     "apiHosts": [
       "https://api5-normal-sinfonlineb.fqnovel.com",
@@ -45,7 +45,7 @@
     "cmAid": "3040",
     "cmVersionCode": "58932",
     "cmVersionName": "5.8.9.32",
-    "argusSignKeyHex": "ac1adaae95a7af94a5114ab3b3a97dd80050aa0a39314c40528caec95256c28c",
+    "argusSignKeyHex": "fc78e0a9657a0c748ce51559903ccf03510e51d3cff232d71343e88a321c5304",
     "argusAesKeyHex": "d31e3718288a1027baab59f146a09a9c",
     "argusAesIvHex": "ea180a0336ed352fcd24e4d50018ae54",
     "argusLicenseId": "1611921764",
