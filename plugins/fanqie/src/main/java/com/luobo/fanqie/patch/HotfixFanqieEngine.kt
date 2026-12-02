@@ -18,7 +18,7 @@ import java.nio.charset.StandardCharsets
 class HotfixFanqieEngine : BaseFanqieNovelPlugin() {
 
     override val pluginId: String = "fanqie_remote_patch"
-    override val pluginVersion: String = "1.0.0"
+    override val pluginVersion: String = "1.0.1"
     override val handlesCatalog: Boolean = true
     override val handlesContent: Boolean = true
 

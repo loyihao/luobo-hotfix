@@ -199,22 +199,45 @@ internal object FanqiePatchDeviceRegistry {
             FanqieHotfixConfig.DEFAULT_REGISTER_URL, FanqieHotfixConfig.DEFAULT_FALLBACK_REGISTER_URL
         ).filter { it.isNotBlank() }.distinct()
 
+        val stubHex = FanqiePatchSigner.md5HexUpper(encrypted)
         for (regUrl in regUrls) {
             val resp = host.executeHttp(
                 HotfixHttpRequest(
                     method = "POST", url = regUrl,
-                    headers = mapOf("User-Agent" to "okhttp/4.12.0", "Accept" to "application/json", "x-ss-dp" to cfg.aid, "x-ss-req-ticket" to nowMs.toString()),
+                    headers = mapOf(
+                        "User-Agent" to "okhttp/4.12.0",
+                        "Accept" to "application/json",
+                        "log-encode-type" to "gzip",
+                        "x-ss-dp" to cfg.aid,
+                        "x-ss-req-ticket" to nowMs.toString(),
+                        "x-vc-bdturing-sdk-version" to "4.0.3.cn",
+                        "lc" to "101",
+                        "sdk-version" to "2",
+                        "passport-sdk-version" to "5051452",
+                        "x-ss-stub" to stubHex
+                    ),
                     body = encrypted, contentType = "application/octet-stream; tt-data=a",
                     connectTimeoutMs = 5_000L, readTimeoutMs = 8_000L, callTimeoutMs = 9_000L
                 )
             )
-            if (!resp.isSuccessful) continue
-            val json = runCatching { JSONObject(resp.bodyStringUtf8()) }.getOrNull() ?: continue
+            if (!resp.isSuccessful) {
+                host.log(HotfixBridgeContract.LOG_WARN, TAG, "device_register failed url=$regUrl code=${resp.code} err=${resp.errorMessage} body=${resp.bodyStringUtf8().take(120)}")
+                continue
+            }
+            val bodyStr = resp.bodyStringUtf8()
+            val json = runCatching { JSONObject(bodyStr) }.getOrNull()
+            if (json == null) {
+                host.log(HotfixBridgeContract.LOG_WARN, TAG, "device_register non-json url=$regUrl body=${bodyStr.take(120)}")
+                continue
+            }
             val did = json.optString("device_id_str", "").trim()
                 .ifEmpty { json.optLong("device_id", 0L).takeIf { it > 0L }?.toString().orEmpty() }
             val iid = json.optString("install_id_str", "").trim()
                 .ifEmpty { json.optLong("install_id", 0L).takeIf { it > 0L }?.toString().orEmpty() }
-            if (!isNumericId(did) || !isNumericId(iid)) continue
+            if (!isNumericId(did) || !isNumericId(iid)) {
+                host.log(HotfixBridgeContract.LOG_WARN, TAG, "device_register missing ids url=$regUrl body=${bodyStr.take(120)}")
+                continue
+            }
 
             val cookie = extractCookieHeader(resp.headers, iid)
             bestEffortActivate(host, cfg, did, iid)

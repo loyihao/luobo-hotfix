@@ -1,12 +1,12 @@
 {
   "pluginId": "fanqie",
-  "patchVersion": 1,
+  "patchVersion": 2,
   "minHostApiVersion": 3,
   "maxHostApiVersion": 0,
   "forceBuiltIn": false,
   "dexEnabled": true,
   "dexEntryClass": "com.luobo.fanqie.patch.HotfixFanqieEngine",
-  "notes": "Fanqie v1 (ABI v3, monorepo dist/fanqie): Official aid=1967 dragon Argus/registerkey session, bookmall/search/detail/directory parsers, and 4-route chapter decryption (batch_full, full, DH 3071, CM 3072).",
+  "notes": "Fanqie v2 (ABI v3): GZIP-compressed ttEncrypt body + gzip/sdk headers for device_register.",
   "config": {
     "apiHosts": [
       "https://api5-normal-sinfonlineb.fqnovel.com",

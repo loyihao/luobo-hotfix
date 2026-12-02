@@ -9,6 +9,7 @@ import java.security.MessageDigest
 import java.security.SecureRandom
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
+import java.util.zip.GZIPOutputStream
 import javax.crypto.Cipher
 import javax.crypto.spec.IvParameterSpec
 import javax.crypto.spec.SecretKeySpec
@@ -130,11 +131,17 @@ internal object FanqiePatchSigner {
         throw IllegalStateException("Fanqie patch signing constraint timeout")
     }
 
+    fun md5HexUpper(data: ByteArray): String = md5(data).toHex().uppercase(Locale.ROOT)
+
     fun ttEncrypt(rawBytes: ByteArray): ByteArray {
+        val dataGz = ByteArrayOutputStream().use { bos ->
+            GZIPOutputStream(bos).use { it.write(rawBytes) }
+            bos.toByteArray()
+        }
         val rnd = ByteArray(32).also { RNG.nextBytes(it) }
         val sha512 = MessageDigest.getInstance("SHA-512")
         val derived = sha512.digest(sha512.digest(rnd) + KDF_SALT)
-        val inner = sha512.digest(rawBytes) + rawBytes
+        val inner = sha512.digest(dataGz) + dataGz
         val padLen = 16 - (inner.size % 16)
         val padded = ByteArray(inner.size + padLen)
         System.arraycopy(inner, 0, padded, 0, inner.size)
