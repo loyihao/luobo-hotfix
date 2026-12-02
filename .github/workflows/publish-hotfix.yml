@@ -1,0 +1,105 @@
+name: Build & Sign Hongguo Hotfix
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'hotfix-config.json'
+      - 'src/**'
+      - 'libs/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Cache Kotlin compiler 1.9.25
+        id: cache-kt
+        uses: actions/cache@v4
+        with:
+          path: /tmp/kotlinc
+          key: kotlin-compiler-1.9.25
+
+      - name: Install Kotlin compiler if needed
+        if: steps.cache-kt.outputs.cache-hit != 'true'
+        run: |
+          curl -sL https://github.com/JetBrains/kotlin/releases/download/v1.9.25/kotlin-compiler-1.9.25.zip -o /tmp/kt.zip
+          unzip -q /tmp/kt.zip -d /tmp
+          rm -f /tmp/kt.zip
+
+      - name: Compile patch classes & package DEX
+        run: |
+          set -euo pipefail
+          ANDROID_JAR=$(ls "$ANDROID_HOME"/platforms/android-*/android.jar | sort -V | tail -n 1)
+          D8_BIN=$(ls "$ANDROID_HOME"/build-tools/*/d8 | sort -V | tail -n 1)
+          echo "Using ANDROID_JAR=$ANDROID_JAR"
+          echo "Using D8_BIN=$D8_BIN"
+
+          mkdir -p build/classes dist
+          /tmp/kotlinc/bin/kotlinc \
+            src \
+            -classpath "libs/bridge-api.jar:$ANDROID_JAR" \
+            -jvm-target 17 \
+            -no-reflect \
+            -d build/classes
+
+          DEX_ENABLED=$(python3 -c 'import json; print("true" if json.load(open("hotfix-config.json")).get("dexEnabled") else "false")')
+          if [ "$DEX_ENABLED" = "true" ]; then
+            "$D8_BIN" \
+              --min-api 24 \
+              --release \
+              --lib "$ANDROID_JAR" \
+              --classpath libs/bridge-api.jar \
+              --classpath /tmp/kotlinc/lib/kotlin-stdlib.jar \
+              --output dist \
+              $(find build/classes -name '*.class')
+            mv dist/classes.dex dist/hongguo-patch.dex
+            ls -lh dist/hongguo-patch.dex
+          fi
+
+      - name: Build and sign dist/manifest.json
+        env:
+          HOTFIX_SIGN_PRIVATE_KEY: ${{ secrets.HOTFIX_SIGN_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          python3 tools/build_hotfix.py --config hotfix-config.json --dex dist/hongguo-patch.dex --out-manifest dist/manifest.json
+
+      - name: Commit dist, tag release, and sync mirror to CNB
+        env:
+          CNB_GIT_TOKEN: ${{ secrets.CNB_GIT_TOKEN }}
+        run: |
+          set -euo pipefail
+          PATCH_TAG=$(python3 -c 'import json; print("v" + str(json.load(open("hotfix-config.json"))["patchVersion"]))')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(hotfix): publish ${PATCH_TAG} [skip ci]"
+          fi
+          git tag -f "${PATCH_TAG}"
+          git push origin HEAD:main
+          git push origin -f "refs/tags/${PATCH_TAG}"
+
+          if [ -n "${CNB_GIT_TOKEN:-}" ]; then
+            git push "https://cnb:${CNB_GIT_TOKEN}@cnb.cool/luobo-apps/luobo-hongguo-hotfix.git" HEAD:main --force
+            git push "https://cnb:${CNB_GIT_TOKEN}@cnb.cool/luobo-apps/luobo-hongguo-hotfix.git" -f "refs/tags/${PATCH_TAG}"
+            echo "Synced ${PATCH_TAG} to CNB mirror."
+          else
+            echo "CNB_GIT_TOKEN not set; skipped automatic CNB mirror push."
+          fi

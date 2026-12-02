@@ -1,0 +1,43 @@
+{
+  "patchVersion": 1,
+  "forceBuiltIn": false,
+  "dexEnabled": false,
+  "dexEntryClass": "com.luobo.hongguo.patch.HotfixHongguoEngine",
+  "notes": "Baseline Hongguo hotfix manifest (config-only pass-through).",
+  "config": {
+    "v5PlayerEndpoints": [
+      "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/player/v1",
+      "https://api5-normal-sinfonlinea.fqnovel.com/novel/player/multi_video_model/player/v1"
+    ],
+    "v5VideoTabEndpoints": [
+      "https://api5-normal-sinfonlineb.fqnovel.com/reading/bookapi/video_tab/multi_video_model/v1/",
+      "https://api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/video_tab/multi_video_model/v1/"
+    ],
+    "playbackApiBases": [
+      "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/v1/",
+      "https://api5-normal-lf.fqnovel.com/novel/player/multi_video_model/v1/"
+    ],
+    "officialPlaybackApiBases": [
+      "https://api5-normal-sinfonlinea.fqnovel.com/novel/player/video_model/v1/",
+      "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/video_model/v1/"
+    ],
+    "registerUrl": "https://log5-applog-lf.fqnovel.com/service/2/device_register/?tt_data=a&cronet_version=8d40f833_2026-03-03&ttnet_version=4.2.243.31-douyin&use_store_region_cookie=1",
+    "activateUrlBase": "https://log5-applog-lf.fqnovel.com/service/2/app_alert_check/",
+    "primaryAid": "1967",
+    "primaryAppName": "novelapp",
+    "backupAid": "585478",
+    "backupAppName": "novelread",
+    "officialAid": "8662",
+    "officialAppName": "novelread",
+    "officialVersionCode": "74332",
+    "officialVersionName": "7.4.3.32",
+    "officialChannel": "69310258a",
+    "v5EnvelopeVersion": "v04.10.03-ml-android",
+    "v5EnvelopeBuild": "v04.10.03.04-bugfix",
+    "v5License": "646637794",
+    "v5BranchTarget": 12,
+    "enableV5Routes": true,
+    "enableLegacyRoutes": true,
+    "customFlags": {}
+  }
+}

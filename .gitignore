@@ -1,0 +1,7 @@
+build/
+.gradle/
+*.key
+*.pem
+*.p8
+.DS_Store
+__pycache__/
