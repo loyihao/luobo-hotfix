@@ -1,9 +1,9 @@
 {
-  "patchVersion": 1,
+  "patchVersion": 2,
   "forceBuiltIn": false,
-  "dexEnabled": false,
+  "dexEnabled": true,
   "dexEntryClass": "com.luobo.hongguo.patch.HotfixHongguoEngine",
-  "notes": "Baseline Hongguo hotfix manifest (config-only pass-through).",
+  "notes": "Hotfix v2: Remote DEX playback recovery via Medusa V5 field21=312, clean anonymous device registration (tt-data=a), preload/v1 + video_tab + multi_video_model/v1.",
   "config": {
     "v5PlayerEndpoints": [
       "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/player/v1",
@@ -29,9 +29,9 @@
     "backupAppName": "novelread",
     "officialAid": "8662",
     "officialAppName": "novelread",
-    "officialVersionCode": "74332",
-    "officialVersionName": "7.4.3.32",
-    "officialChannel": "69310258a",
+    "officialVersionCode": "74532",
+    "officialVersionName": "7.4.5.32",
+    "officialChannel": "update_64",
     "v5EnvelopeVersion": "v04.10.03-ml-android",
     "v5EnvelopeBuild": "v04.10.03.04-bugfix",
     "v5License": "646637794",
