@@ -1,18 +1,21 @@
 {
   "schemaVersion": 1,
-  "patchVersion": 3,
-  "payloadBase64": "eyJzY2hlbWFWZXJzaW9uIjoxLCJwYXRjaFZlcnNpb24iOjMsIm1pbkhvc3RBcGlWZXJzaW9uIjoxLCJtYXhIb3N0QXBpVmVyc2lvbiI6MCwiZm9yY2VCdWlsdEluIjpmYWxzZSwicGF0Y2hUYWciOiJ2MyIsInB1Ymxpc2hlZEF0IjoiMjAyNi0xMi0wMlQxMjo1NDoxNVoiLCJub3RlcyI6IkhvdGZpeCB2MzogQ29uZmlnLWRyaXZlbiBlbmRwb2ludHMvVjUgcGFyYW1ldGVycyAoY3VzdG9tRmxhZ3MgdjVQcmVsb2FkRW5kcG9pbnRzICYgdjVGaWVsZDIxKSwgNjBzIHByZWxvYWQgZW1wdHkgY29vbGRvd24sIDEyaCBzZXNzaW9uIHJlZnJlc2ggVFRMLCBUT1MgaGV4IHBhdGggZXhwaXJ5LCBhbmQgUjggaGFyZGVuaW5nLiIsImNvbmZpZyI6eyJ2NVBsYXllckVuZHBvaW50cyI6WyJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmViLmZxbm92ZWwuY29tL25vdmVsL3BsYXllci9tdWx0aV92aWRlb19tb2RlbC9wbGF5ZXIvdjEiLCJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmVhLmZxbm92ZWwuY29tL25vdmVsL3BsYXllci9tdWx0aV92aWRlb19tb2RlbC9wbGF5ZXIvdjEiXSwidjVWaWRlb1RhYkVuZHBvaW50cyI6WyJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmViLmZxbm92ZWwuY29tL3JlYWRpbmcvYm9va2FwaS92aWRlb190YWIvbXVsdGlfdmlkZW9fbW9kZWwvdjEvIiwiaHR0cHM6Ly9hcGk1LW5vcm1hbC1zaW5mb25saW5lYS5mcW5vdmVsLmNvbS9yZWFkaW5nL2Jvb2thcGkvdmlkZW9fdGFiL211bHRpX3ZpZGVvX21vZGVsL3YxLyIsImh0dHBzOi8vcmVhZGluZy5zbnNzZGsuY29tL3JlYWRpbmcvYm9va2FwaS92aWRlb190YWIvbXVsdGlfdmlkZW9fbW9kZWwvdjEvIl0sInBsYXliYWNrQXBpQmFzZXMiOlsiaHR0cHM6Ly9hcGk1LW5vcm1hbC1zaW5mb25saW5lYS5mcW5vdmVsLmNvbS9ub3ZlbC9wbGF5ZXIvbXVsdGlfdmlkZW9fbW9kZWwvdjEvIiwiaHR0cHM6Ly9hcGk1LW5vcm1hbC1zaW5mb25saW5lYi5mcW5vdmVsLmNvbS9ub3ZlbC9wbGF5ZXIvbXVsdGlfdmlkZW9fbW9kZWwvdjEvIiwiaHR0cHM6Ly9hcGk1LW5vcm1hbC1obC5mcW5vdmVsLmNvbS9ub3ZlbC9wbGF5ZXIvbXVsdGlfdmlkZW9fbW9kZWwvdjEvIiwiaHR0cHM6Ly9hcGk1LW5vcm1hbC1sZi5mcW5vdmVsLmNvbS9ub3ZlbC9wbGF5ZXIvbXVsdGlfdmlkZW9fbW9kZWwvdjEvIl0sIm9mZmljaWFsUGxheWJhY2tBcGlCYXNlcyI6WyJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmVhLmZxbm92ZWwuY29tL25vdmVsL3BsYXllci92aWRlb19tb2RlbC92MS8iLCJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmViLmZxbm92ZWwuY29tL25vdmVsL3BsYXllci92aWRlb19tb2RlbC92MS8iXSwicmVnaXN0ZXJVcmwiOiJodHRwczovL2xvZzUtYXBwbG9nLWxmLmZxbm92ZWwuY29tL3NlcnZpY2UvMi9kZXZpY2VfcmVnaXN0ZXIvP3R0X2RhdGE9YSZjcm9uZXRfdmVyc2lvbj04ZDQwZjgzM18yMDI2LTAzLTAzJnR0bmV0X3ZlcnNpb249NC4yLjI0My4zMS1kb3V5aW4mdXNlX3N0b3JlX3JlZ2lvbl9jb29raWU9MSIsImFjdGl2YXRlVXJsQmFzZSI6Imh0dHBzOi8vbG9nNS1hcHBsb2ctbGYuZnFub3ZlbC5jb20vc2VydmljZS8yL2FwcF9hbGVydF9jaGVjay8iLCJwcmltYXJ5QWlkIjoiMTk2NyIsInByaW1hcnlBcHBOYW1lIjoibm92ZWxhcHAiLCJiYWNrdXBBaWQiOiI1ODU0NzgiLCJiYWNrdXBBcHBOYW1lIjoibm92ZWxyZWFkIiwib2ZmaWNpYWxBaWQiOiI4NjYyIiwib2ZmaWNpYWxBcHBOYW1lIjoibm92ZWxyZWFkIiwib2ZmaWNpYWxWZXJzaW9uQ29kZSI6Ijc0NTMyIiwib2ZmaWNpYWxWZXJzaW9uTmFtZSI6IjcuNC41LjMyIiwib2ZmaWNpYWxDaGFubmVsIjoidXBkYXRlXzY0IiwidjVFbnZlbG9wZVZlcnNpb24iOiJ2MDQuMTAuMDMtbWwtYW5kcm9pZCIsInY1RW52ZWxvcGVCdWlsZCI6InYwNC4xMC4wMy4wNC1idWdmaXgiLCJ2NUxpY2Vuc2UiOiI2NDY2Mzc3OTQiLCJ2NUJyYW5jaFRhcmdldCI6MTIsImVuYWJsZVY1Um91dGVzIjp0cnVlLCJlbmFibGVMZWdhY3lSb3V0ZXMiOnRydWUsImN1c3RvbUZsYWdzIjp7InY1UHJlbG9hZEVuZHBvaW50cyI6Imh0dHBzOi8vcmVhZGluZy5zbnNzZGsuY29tL25vdmVsL3BsYXllci9tdWx0aV92aWRlb19tb2RlbC9wcmVsb2FkL3YxIiwidjVGaWVsZDIxIjoiMzEyIn19LCJkZXgiOnsiZW5hYmxlZCI6dHJ1ZSwiZW50cnlDbGFzcyI6ImNvbS5sdW9iby5ob25nZ3VvLnBhdGNoLkhvdGZpeEhvbmdndW9FbmdpbmUiLCJzaGEyNTYiOiI5NjMwYzIyMTI2Y2MxMGExMTE5ZGY1NjhjMWE2ZjUwNjU3ZWJkNjUzYzZkYzI4M2Q0OGU4YTk0YTMwODJhMWMwIiwic2l6ZUJ5dGVzIjo3NTQwNCwibWlycm9ycyI6WyJodHRwczovL2NuYi5jb29sL2x1b2JvLWFwcHMvbHVvYm8taG9uZ2d1by1ob3RmaXgvLS9naXQvcmF3L3YzL2Rpc3QvaG9uZ2d1by1wYXRjaC5kZXgiLCJodHRwczovL2Zhc3RseS5qc2RlbGl2ci5uZXQvZ2gvbG95aWhhby9sdW9iby1ob25nZ3VvLWhvdGZpeEB2My9kaXN0L2hvbmdndW8tcGF0Y2guZGV4IiwiaHR0cHM6Ly90ZXN0aW5nY2YuanNkZWxpdnIubmV0L2doL2xveWloYW8vbHVvYm8taG9uZ2d1by1ob3RmaXhAdjMvZGlzdC9ob25nZ3VvLXBhdGNoLmRleCIsImh0dHBzOi8vY2RuLmpzZGVsaXZyLm5ldC9naC9sb3lpaGFvL2x1b2JvLWhvbmdndW8taG90Zml4QHYzL2Rpc3QvaG9uZ2d1by1wYXRjaC5kZXgiLCJodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vbG95aWhhby9sdW9iby1ob25nZ3VvLWhvdGZpeC92My9kaXN0L2hvbmdndW8tcGF0Y2guZGV4Il19fQ==",
-  "signature": "MEUCIQCPewtTyHX4AwA+VMQH0OEb7z+ruvNXVwO/6kFd1iANQwIgPQ2NnQCmDEXOiddBOlbHagXmuIAj78QEo0HfMtmpsJs=",
+  "patchVersion": 4,
+  "payloadBase64": "eyJzY2hlbWFWZXJzaW9uIjoxLCJwYXRjaFZlcnNpb24iOjQsIm1pbkhvc3RBcGlWZXJzaW9uIjoyLCJtYXhIb3N0QXBpVmVyc2lvbiI6MCwiZm9yY2VCdWlsdEluIjpmYWxzZSwicGF0Y2hUYWciOiJ2NCIsInB1Ymxpc2hlZEF0IjoiMjAyNi0xMi0wMlQxMzoyNDo1N1oiLCJub3RlcyI6IkhvdGZpeCB2NCAoQUJJIHYyKTogQ2xlYW4gc3Ryb25nbHktdHlwZWQgY29uZmlnIHNjaGVtYSwgZHluYW1pYyBwZXItZGV2aWNlIGhhcmR3YXJlIGZpbmdlcnByaW50LCAxMmggc2Vzc2lvbiBUVEwsIG11bHRpLXJvdXRlIFY1IHBsYXliYWNrLCBhbmQgY29kZWNfdHlwZSBmYWxsYmFjay4iLCJjb25maWciOnsidjVQcmVsb2FkRW5kcG9pbnRzIjpbImh0dHBzOi8vcmVhZGluZy5zbnNzZGsuY29tL25vdmVsL3BsYXllci9tdWx0aV92aWRlb19tb2RlbC9wcmVsb2FkL3YxIl0sInY1UGxheWVyRW5kcG9pbnRzIjpbImh0dHBzOi8vYXBpNS1ub3JtYWwtc2luZm9ubGluZWIuZnFub3ZlbC5jb20vbm92ZWwvcGxheWVyL211bHRpX3ZpZGVvX21vZGVsL3BsYXllci92MSIsImh0dHBzOi8vYXBpNS1ub3JtYWwtc2luZm9ubGluZWEuZnFub3ZlbC5jb20vbm92ZWwvcGxheWVyL211bHRpX3ZpZGVvX21vZGVsL3BsYXllci92MSJdLCJ2NVZpZGVvVGFiRW5kcG9pbnRzIjpbImh0dHBzOi8vYXBpNS1ub3JtYWwtc2luZm9ubGluZWIuZnFub3ZlbC5jb20vcmVhZGluZy9ib29rYXBpL3ZpZGVvX3RhYi9tdWx0aV92aWRlb19tb2RlbC92MS8iLCJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmVhLmZxbm92ZWwuY29tL3JlYWRpbmcvYm9va2FwaS92aWRlb190YWIvbXVsdGlfdmlkZW9fbW9kZWwvdjEvIiwiaHR0cHM6Ly9yZWFkaW5nLnNuc3Nkay5jb20vcmVhZGluZy9ib29rYXBpL3ZpZGVvX3RhYi9tdWx0aV92aWRlb19tb2RlbC92MS8iXSwicGxheWJhY2tBcGlCYXNlcyI6WyJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmVhLmZxbm92ZWwuY29tL25vdmVsL3BsYXllci9tdWx0aV92aWRlb19tb2RlbC92MS8iLCJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmViLmZxbm92ZWwuY29tL25vdmVsL3BsYXllci9tdWx0aV92aWRlb19tb2RlbC92MS8iLCJodHRwczovL2FwaTUtbm9ybWFsLWhsLmZxbm92ZWwuY29tL25vdmVsL3BsYXllci9tdWx0aV92aWRlb19tb2RlbC92MS8iLCJodHRwczovL2FwaTUtbm9ybWFsLWxmLmZxbm92ZWwuY29tL25vdmVsL3BsYXllci9tdWx0aV92aWRlb19tb2RlbC92MS8iXSwib2ZmaWNpYWxQbGF5YmFja0FwaUJhc2VzIjpbImh0dHBzOi8vYXBpNS1ub3JtYWwtc2luZm9ubGluZWEuZnFub3ZlbC5jb20vbm92ZWwvcGxheWVyL3ZpZGVvX21vZGVsL3YxLyIsImh0dHBzOi8vYXBpNS1ub3JtYWwtc2luZm9ubGluZWIuZnFub3ZlbC5jb20vbm92ZWwvcGxheWVyL3ZpZGVvX21vZGVsL3YxLyJdLCJhcGlIb3N0cyI6WyJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmVhLmZxbm92ZWwuY29tIiwiaHR0cHM6Ly9hcGk1LW5vcm1hbC1zaW5mb25saW5lYi5mcW5vdmVsLmNvbSIsImh0dHBzOi8vYXBpNS1ub3JtYWwtc2luZm9ubGluZWMuZnFub3ZlbC5jb20iXSwiYWlIb3N0cyI6WyJodHRwczovL2FwaTUtbm9ybWFsLWxmLmZxbm92ZWwuY29tIiwiaHR0cHM6Ly9hcGk1LW5vcm1hbC1zaW5mb25saW5lYS5mcW5vdmVsLmNvbSJdLCJ3ZWJCYXNlVXJsIjoiaHR0cHM6Ly9ob25nZ3VvZHVhbmp1LmNvbSIsInJlZ2lzdGVyVXJsIjoiaHR0cHM6Ly9sb2c1LWFwcGxvZy1sZi5mcW5vdmVsLmNvbS9zZXJ2aWNlLzIvZGV2aWNlX3JlZ2lzdGVyLz90dF9kYXRhPWEmY3JvbmV0X3ZlcnNpb249OGQ0MGY4MzNfMjAyNi0wMy0wMyZ0dG5ldF92ZXJzaW9uPTQuMi4yNDMuMzEtZG91eWluJnVzZV9zdG9yZV9yZWdpb25fY29va2llPTEiLCJmYWxsYmFja1JlZ2lzdGVyVXJsIjoiaHR0cHM6Ly9pcy5zbnNzZGsuY29tL3NlcnZpY2UvMi9kZXZpY2VfcmVnaXN0ZXIvP3R0X2RhdGE9YSZjcm9uZXRfdmVyc2lvbj04ZDQwZjgzM18yMDI2LTAzLTAzJnR0bmV0X3ZlcnNpb249NC4yLjI0My4zMS1kb3V5aW4mdXNlX3N0b3JlX3JlZ2lvbl9jb29raWU9MSIsImFjdGl2YXRlVXJsQmFzZSI6Imh0dHBzOi8vbG9nNS1hcHBsb2ctbGYuZnFub3ZlbC5jb20vc2VydmljZS8yL2FwcF9hbGVydF9jaGVjay8iLCJwcmltYXJ5QWlkIjoiMTk2NyIsInByaW1hcnlBcHBOYW1lIjoibm92ZWxhcHAiLCJiYWNrdXBBaWQiOiI1ODU0NzgiLCJiYWNrdXBBcHBOYW1lIjoibm92ZWxyZWFkIiwib2ZmaWNpYWxBaWQiOiI4NjYyIiwib2ZmaWNpYWxBcHBOYW1lIjoibm92ZWxyZWFkIiwib2ZmaWNpYWxWZXJzaW9uQ29kZSI6Ijc0NTMyIiwib2ZmaWNpYWxWZXJzaW9uTmFtZSI6IjcuNC41LjMyIiwib2ZmaWNpYWxDaGFubmVsIjoidXBkYXRlXzY0IiwidjVFbnZlbG9wZVZlcnNpb24iOiJ2MDQuMTAuMDMtbWwtYW5kcm9pZCIsInY1RW52ZWxvcGVCdWlsZCI6InYwNC4xMC4wMy4wNC1idWdmaXgiLCJ2NUxpY2Vuc2UiOiI2NDY2Mzc3OTQiLCJ2NUZpZWxkMjEiOjMxMiwidjVCcmFuY2hUYXJnZXQiOjEyLCJzZXNzaW9uTWF4QWdlSG91cnMiOjEyLCJlbmFibGVWNVJvdXRlcyI6dHJ1ZSwiZW5hYmxlTGVnYWN5Um91dGVzIjp0cnVlLCJjdXN0b21GbGFncyI6e319LCJkZXgiOnsiZW5hYmxlZCI6dHJ1ZSwiZW50cnlDbGFzcyI6ImNvbS5sdW9iby5ob25nZ3VvLnBhdGNoLkhvdGZpeEhvbmdndW9FbmdpbmUiLCJzaGEyNTYiOiJkNzhlMjg5YjJhZjM4MDhiYzlhZjVmYzVjZDMwOThjMmVjYzdiNTBmYzZiZTYxM2Y4OWUxYmY3YjRhMTkyMjc1Iiwic2l6ZUJ5dGVzIjo4NzAwMCwibWlycm9ycyI6WyJodHRwczovL2NuYi5jb29sL2x1b2JvLWFwcHMvbHVvYm8taG9uZ2d1by1ob3RmaXgvLS9naXQvcmF3L3Y0L2Rpc3QvaG9uZ2d1by1wYXRjaC5kZXgiLCJodHRwczovL2Zhc3RseS5qc2RlbGl2ci5uZXQvZ2gvbG95aWhhby9sdW9iby1ob25nZ3VvLWhvdGZpeEB2NC9kaXN0L2hvbmdndW8tcGF0Y2guZGV4IiwiaHR0cHM6Ly90ZXN0aW5nY2YuanNkZWxpdnIubmV0L2doL2xveWloYW8vbHVvYm8taG9uZ2d1by1ob3RmaXhAdjQvZGlzdC9ob25nZ3VvLXBhdGNoLmRleCIsImh0dHBzOi8vY2RuLmpzZGVsaXZyLm5ldC9naC9sb3lpaGFvL2x1b2JvLWhvbmdndW8taG90Zml4QHY0L2Rpc3QvaG9uZ2d1by1wYXRjaC5kZXgiLCJodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vbG95aWhhby9sdW9iby1ob25nZ3VvLWhvdGZpeC92NC9kaXN0L2hvbmdndW8tcGF0Y2guZGV4Il19fQ==",
+  "signature": "MEYCIQCmzeg8HdBwiQcSrtoGU80sKsI1RPevu/c8wjKXH9iTVQIhAKSGT3qq4CwV6PISofWXqjMtp6nitiiB2sZlVfvOHx27",
   "_readablePreview": {
     "schemaVersion": 1,
-    "patchVersion": 3,
-    "minHostApiVersion": 1,
+    "patchVersion": 4,
+    "minHostApiVersion": 2,
     "maxHostApiVersion": 0,
     "forceBuiltIn": false,
-    "patchTag": "v3",
-    "publishedAt": "2026-12-02T12:54:15Z",
-    "notes": "Hotfix v3: Config-driven endpoints/V5 parameters (customFlags v5PreloadEndpoints & v5Field21), 60s preload empty cooldown, 12h session refresh TTL, TOS hex path expiry, and R8 hardening.",
+    "patchTag": "v4",
+    "publishedAt": "2026-12-02T13:24:57Z",
+    "notes": "Hotfix v4 (ABI v2): Clean strongly-typed config schema, dynamic per-device hardware fingerprint, 12h session TTL, multi-route V5 playback, and codec_type fallback.",
     "config": {
+      "v5PreloadEndpoints": [
+        "https://reading.snssdk.com/novel/player/multi_video_model/preload/v1"
+      ],
       "v5PlayerEndpoints": [
         "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/player/v1",
         "https://api5-normal-sinfonlinea.fqnovel.com/novel/player/multi_video_model/player/v1"
@@ -32,7 +35,18 @@
         "https://api5-normal-sinfonlinea.fqnovel.com/novel/player/video_model/v1/",
         "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/video_model/v1/"
       ],
+      "apiHosts": [
+        "https://api5-normal-sinfonlinea.fqnovel.com",
+        "https://api5-normal-sinfonlineb.fqnovel.com",
+        "https://api5-normal-sinfonlinec.fqnovel.com"
+      ],
+      "aiHosts": [
+        "https://api5-normal-lf.fqnovel.com",
+        "https://api5-normal-sinfonlinea.fqnovel.com"
+      ],
+      "webBaseUrl": "https://hongguoduanju.com",
       "registerUrl": "https://log5-applog-lf.fqnovel.com/service/2/device_register/?tt_data=a&cronet_version=8d40f833_2026-03-03&ttnet_version=4.2.243.31-douyin&use_store_region_cookie=1",
+      "fallbackRegisterUrl": "https://is.snssdk.com/service/2/device_register/?tt_data=a&cronet_version=8d40f833_2026-03-03&ttnet_version=4.2.243.31-douyin&use_store_region_cookie=1",
       "activateUrlBase": "https://log5-applog-lf.fqnovel.com/service/2/app_alert_check/",
       "primaryAid": "1967",
       "primaryAppName": "novelapp",
@@ -46,25 +60,24 @@
       "v5EnvelopeVersion": "v04.10.03-ml-android",
       "v5EnvelopeBuild": "v04.10.03.04-bugfix",
       "v5License": "646637794",
+      "v5Field21": 312,
       "v5BranchTarget": 12,
+      "sessionMaxAgeHours": 12,
       "enableV5Routes": true,
       "enableLegacyRoutes": true,
-      "customFlags": {
-        "v5PreloadEndpoints": "https://reading.snssdk.com/novel/player/multi_video_model/preload/v1",
-        "v5Field21": "312"
-      }
+      "customFlags": {}
     },
     "dex": {
       "enabled": true,
       "entryClass": "com.luobo.hongguo.patch.HotfixHongguoEngine",
-      "sha256": "9630c22126cc10a1119df568c1a6f50657ebd653c6dc283d48e8a94a3082a1c0",
-      "sizeBytes": 75404,
+      "sha256": "d78e289b2af3808bc9af5fc5cd3098c2ecc7b50fc6be613f89e1bf7b4a192275",
+      "sizeBytes": 87000,
       "mirrors": [
-        "https://cnb.cool/luobo-apps/luobo-hongguo-hotfix/-/git/raw/v3/dist/hongguo-patch.dex",
-        "https://fastly.jsdelivr.net/gh/loyihao/luobo-hongguo-hotfix@v3/dist/hongguo-patch.dex",
-        "https://testingcf.jsdelivr.net/gh/loyihao/luobo-hongguo-hotfix@v3/dist/hongguo-patch.dex",
-        "https://cdn.jsdelivr.net/gh/loyihao/luobo-hongguo-hotfix@v3/dist/hongguo-patch.dex",
-        "https://raw.githubusercontent.com/loyihao/luobo-hongguo-hotfix/v3/dist/hongguo-patch.dex"
+        "https://cnb.cool/luobo-apps/luobo-hongguo-hotfix/-/git/raw/v4/dist/hongguo-patch.dex",
+        "https://fastly.jsdelivr.net/gh/loyihao/luobo-hongguo-hotfix@v4/dist/hongguo-patch.dex",
+        "https://testingcf.jsdelivr.net/gh/loyihao/luobo-hongguo-hotfix@v4/dist/hongguo-patch.dex",
+        "https://cdn.jsdelivr.net/gh/loyihao/luobo-hongguo-hotfix@v4/dist/hongguo-patch.dex",
+        "https://raw.githubusercontent.com/loyihao/luobo-hongguo-hotfix/v4/dist/hongguo-patch.dex"
       ]
     }
   }
