@@ -1,11 +1,12 @@
 {
-  "patchVersion": 4,
-  "minHostApiVersion": 2,
+  "pluginId": "hongguo",
+  "patchVersion": 5,
+  "minHostApiVersion": 3,
   "maxHostApiVersion": 0,
   "forceBuiltIn": false,
   "dexEnabled": true,
   "dexEntryClass": "com.luobo.hongguo.patch.HotfixHongguoEngine",
-  "notes": "Hotfix v4 (ABI v2): Clean strongly-typed config schema, dynamic per-device hardware fingerprint, 12h session TTL, multi-route V5 playback, and codec_type fallback.",
+  "notes": "Hongguo v5 (ABI v3, monorepo dist/hongguo): V5 Medusa/Helios multi-route playback, authentic device fingerprint session rotation, codec fallback, and unified bridge.",
   "config": {
     "v5PreloadEndpoints": [
       "https://reading.snssdk.com/novel/player/multi_video_model/preload/v1"
@@ -51,6 +52,10 @@
     "officialVersionCode": "74532",
     "officialVersionName": "7.4.5.32",
     "officialChannel": "update_64",
+    "registerUserAgent": "com.phoenix.read/74532 (Linux; U; Android 16; zh_CN; 25053RT47C; Build/BP2A.250605.031.A3)",
+    "playbackUserAgent": "com.phoenix.read/74532 (Linux; U; Android 12; zh_CN_#Hans; PGT-AN10; Build/V417IR;tt-ok/3.12.13.20)",
+    "v5PreloadUserAgent": "okhttp/4.12.0",
+    "v5VideoTabUserAgent": "com.phoenix.read/74532 (Linux; U; Android 9; SM-N9860; Build/PQ3A.190705.10241111;tt-ok/3.12.13.20)",
     "v5EnvelopeVersion": "v04.10.03-ml-android",
     "v5EnvelopeBuild": "v04.10.03.04-bugfix",
     "v5License": "646637794",

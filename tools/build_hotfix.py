@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Builds signed dist/manifest.json (and references dist/hongguo-patch.dex when enabled).
-Private key is read strictly from env HOTFIX_SIGN_PRIVATE_KEY and never stored in files.
+Multi-plugin manifest builder & ECDSA P-256 signer for the luobo-hotfix monorepo.
+Reads PKCS#8 Base64 private key strictly from env HOTFIX_SIGN_PRIVATE_KEY.
 """
 
 import argparse
@@ -14,8 +14,8 @@ import sys
 import tempfile
 
 
-DEFAULT_GITHUB_REPO = "loyihao/luobo-hongguo-hotfix"
-DEFAULT_CNB_REPO = "luobo-apps/luobo-hongguo-hotfix"
+DEFAULT_GITHUB_REPO = "loyihao/luobo-hotfix"
+DEFAULT_CNB_REPO = "luobo-apps/luobo-hotfix"
 
 
 def run_signer(args_list):
@@ -27,24 +27,34 @@ def run_signer(args_list):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config", default="hotfix-config.json")
-    parser.add_argument("--dex", default="dist/hongguo-patch.dex")
-    parser.add_argument("--out-manifest", default="dist/manifest.json")
+    parser.add_argument("--plugin-id", required=True, help="Target plugin id, e.g. hongguo or fanqie")
+    parser.add_argument("--config", required=True, help="Path to plugin hotfix-config.json")
+    parser.add_argument("--dex", required=True, help="Path to compiled DEX artifact")
+    parser.add_argument("--out-manifest", required=True, help="Output manifest.json path")
     parser.add_argument("--github-repo", default=DEFAULT_GITHUB_REPO)
     parser.add_argument("--cnb-repo", default=DEFAULT_CNB_REPO)
     args = parser.parse_args()
 
+    plugin_id = args.plugin_id.strip().lower()
     with open(args.config, "r", encoding="utf-8") as f:
         cfg_root = json.load(f)
 
+    cfg_plugin_id = str(cfg_root.get("pluginId", plugin_id)).strip().lower()
+    if cfg_plugin_id != plugin_id:
+        print(f"ERROR: config pluginId={cfg_plugin_id} != --plugin-id={plugin_id}", file=sys.stderr)
+        sys.exit(1)
+
     patch_version = int(cfg_root["patchVersion"])
-    min_host_api_version = int(cfg_root.get("minHostApiVersion", 2))
+    min_host_api_version = int(cfg_root.get("minHostApiVersion", 3))
     max_host_api_version = int(cfg_root.get("maxHostApiVersion", 0))
     force_built_in = bool(cfg_root.get("forceBuiltIn", False))
     dex_enabled = bool(cfg_root.get("dexEnabled", False))
-    dex_entry_class = cfg_root.get("dexEntryClass", "com.luobo.hongguo.patch.HotfixHongguoEngine")
+    dex_entry_class = str(cfg_root["dexEntryClass"]).strip()
     notes = str(cfg_root.get("notes", ""))
-    patch_tag = f"v{patch_version}"
+    patch_tag = f"{plugin_id}-v{patch_version}"
+
+    dex_filename = os.path.basename(args.dex)
+    dex_rel_path = f"dist/{plugin_id}/{dex_filename}"
 
     dex_obj = {"enabled": False}
     if dex_enabled and not force_built_in:
@@ -59,15 +69,16 @@ def main():
             "sha256": dex_sha,
             "sizeBytes": dex_size,
             "mirrors": [
-                f"https://cnb.cool/{args.cnb_repo}/-/git/raw/{patch_tag}/dist/hongguo-patch.dex",
-                f"https://fastly.jsdelivr.net/gh/{args.github_repo}@{patch_tag}/dist/hongguo-patch.dex",
-                f"https://testingcf.jsdelivr.net/gh/{args.github_repo}@{patch_tag}/dist/hongguo-patch.dex",
-                f"https://cdn.jsdelivr.net/gh/{args.github_repo}@{patch_tag}/dist/hongguo-patch.dex",
-                f"https://raw.githubusercontent.com/{args.github_repo}/{patch_tag}/dist/hongguo-patch.dex",
+                f"https://cnb.cool/{args.cnb_repo}/-/git/raw/{patch_tag}/{dex_rel_path}",
+                f"https://testingcf.jsdelivr.net/gh/{args.github_repo}@{patch_tag}/{dex_rel_path}",
+                f"https://fastly.jsdelivr.net/gh/{args.github_repo}@{patch_tag}/{dex_rel_path}",
+                f"https://cdn.jsdelivr.net/gh/{args.github_repo}@{patch_tag}/{dex_rel_path}",
+                f"https://raw.githubusercontent.com/{args.github_repo}/{patch_tag}/{dex_rel_path}",
             ],
         }
 
     payload = {
+        "pluginId": plugin_id,
         "schemaVersion": 1,
         "patchVersion": patch_version,
         "minHostApiVersion": min_host_api_version,
@@ -93,6 +104,7 @@ def main():
             os.remove(tmp_path)
 
     envelope = {
+        "pluginId": plugin_id,
         "schemaVersion": 1,
         "patchVersion": patch_version,
         "payloadBase64": payload_b64,
@@ -105,7 +117,10 @@ def main():
         json.dump(envelope, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
-    print(f"Signed manifest generated: {args.out_manifest} (patchVersion={patch_version}, dexEnabled={dex_obj['enabled']})")
+    print(
+        f"Signed manifest generated: {args.out_manifest} "
+        f"(pluginId={plugin_id}, patchVersion={patch_version}, tag={patch_tag}, dexEnabled={dex_obj['enabled']})"
+    )
 
 
 if __name__ == "__main__":

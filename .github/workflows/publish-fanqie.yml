@@ -1,0 +1,130 @@
+name: Build & Sign Fanqie Hotfix
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'plugins/fanqie/**'
+      - 'shared/**'
+      - 'tools/**'
+      - '.github/workflows/publish-fanqie.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-fanqie
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Cache Kotlin compiler 1.9.25
+        id: cache-kt
+        uses: actions/cache@v4
+        with:
+          path: /tmp/kotlinc
+          key: kotlin-compiler-1.9.25
+
+      - name: Install Kotlin compiler if needed
+        if: steps.cache-kt.outputs.cache-hit != 'true'
+        run: |
+          curl -sL https://github.com/JetBrains/kotlin/releases/download/v1.9.25/kotlin-compiler-1.9.25.zip -o /tmp/kt.zip
+          unzip -q /tmp/kt.zip -d /tmp
+          rm -f /tmp/kt.zip
+
+      - name: Compile Fanqie patch & package DEX
+        run: |
+          set -euo pipefail
+          ANDROID_JAR=$(ls "$ANDROID_HOME"/platforms/android-*/android.jar | sort -V | tail -n 1)
+          D8_BIN=$(ls "$ANDROID_HOME"/build-tools/*/d8 | sort -V | tail -n 1)
+
+          rm -rf build/fanqie
+          mkdir -p build/fanqie/classes dist/fanqie
+          /tmp/kotlinc/bin/kotlinc \
+            plugins/fanqie/src \
+            -classpath "shared/libs/bridge-api.jar:$ANDROID_JAR" \
+            -jvm-target 17 \
+            -no-reflect \
+            -d build/fanqie/classes
+
+          DEX_ENABLED=$(python3 -c 'import json; print("true" if json.load(open("plugins/fanqie/hotfix-config.json")).get("dexEnabled") else "false")')
+          if [ "$DEX_ENABLED" = "true" ]; then
+            "$D8_BIN" \
+              --min-api 24 \
+              --release \
+              --lib "$ANDROID_JAR" \
+              --classpath shared/libs/bridge-api.jar \
+              --classpath /tmp/kotlinc/lib/kotlin-stdlib.jar \
+              --output build/fanqie \
+              $(find build/fanqie/classes -name '*.class')
+            mv build/fanqie/classes.dex dist/fanqie/fanqie-patch.dex
+            ls -lh dist/fanqie/fanqie-patch.dex
+          fi
+
+      - name: Build and sign dist/fanqie/manifest.json
+        env:
+          HOTFIX_SIGN_PRIVATE_KEY: ${{ secrets.HOTFIX_SIGN_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          python3 tools/build_hotfix.py \
+            --plugin-id fanqie \
+            --config plugins/fanqie/hotfix-config.json \
+            --dex dist/fanqie/fanqie-patch.dex \
+            --out-manifest dist/fanqie/manifest.json
+
+      - name: Commit dist/fanqie, tag release, and sync mirror to CNB
+        env:
+          CNB_GIT_TOKEN: ${{ secrets.CNB_GIT_TOKEN }}
+        run: |
+          set -euo pipefail
+          PATCH_TAG=$(python3 -c 'import json; print("fanqie-v" + str(json.load(open("plugins/fanqie/hotfix-config.json"))["patchVersion"]))')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/fanqie/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(hotfix): publish ${PATCH_TAG} [skip ci]"
+          fi
+
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:main; then
+              break
+            fi
+            if [ "$attempt" = "5" ]; then
+              echo "ERROR: failed to push fanqie dist after 5 attempts"
+              exit 1
+            fi
+            sleep $((attempt * 2))
+            git fetch origin main
+            git rebase origin/main
+          done
+
+          git tag -f "${PATCH_TAG}" HEAD
+          git push origin -f "refs/tags/${PATCH_TAG}"
+
+          if [ -n "${CNB_GIT_TOKEN:-}" ]; then
+            git fetch origin main
+            CNB_URL="https://cnb:${CNB_GIT_TOKEN}@cnb.cool/luobo-apps/luobo-hotfix.git"
+            git push "$CNB_URL" "refs/remotes/origin/main:refs/heads/main" || (sleep 2 && git fetch origin main && git push "$CNB_URL" "refs/remotes/origin/main:refs/heads/main")
+            git push "$CNB_URL" -f "refs/tags/${PATCH_TAG}"
+            echo "Synced ${PATCH_TAG} to CNB mirror."
+          else
+            echo "CNB_GIT_TOKEN not set; skipped automatic CNB mirror push."
+          fi
+
+          curl -fsSL --max-time 10 "https://purge.jsdelivr.net/gh/loyihao/luobo-hotfix@main/dist/fanqie/manifest.json" || true

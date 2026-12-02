@@ -1,0 +1,72 @@
+{
+  "pluginId": "fanqie",
+  "patchVersion": 1,
+  "minHostApiVersion": 3,
+  "maxHostApiVersion": 0,
+  "forceBuiltIn": false,
+  "dexEnabled": true,
+  "dexEntryClass": "com.luobo.fanqie.patch.HotfixFanqieEngine",
+  "notes": "Fanqie v1 (ABI v3, monorepo dist/fanqie): Official aid=1967 dragon Argus/registerkey session, bookmall/search/detail/directory parsers, and 4-route chapter decryption (batch_full, full, DH 3071, CM 3072).",
+  "config": {
+    "apiHosts": [
+      "https://api5-normal-sinfonlineb.fqnovel.com",
+      "https://api5-normal-sinfonlinea.fqnovel.com",
+      "https://api5-normal-sinfonlinec.fqnovel.com",
+      "https://reading.snssdk.com"
+    ],
+    "dhEndpoints": [
+      "https://novel.snssdk.com/api/novel/book/reader/content/v1",
+      "https://is.snssdk.com/api/novel/book/reader/content/v1"
+    ],
+    "cmEndpoints": [
+      "https://novelfm-hl.snssdk.com/novelfm/playerapi/full/mget/v1/"
+    ],
+    "registerUrl": "https://log5-applog-lf.fqnovel.com/service/2/device_register/?tt_data=a&use_store_region_cookie=1",
+    "fallbackRegisterUrl": "https://is.snssdk.com/service/2/device_register/?tt_data=a&use_store_region_cookie=1",
+    "activateUrlBase": "https://log5-applog-lf.fqnovel.com/service/2/app_alert_check/",
+    "privilegeActivateUrl": "https://api5-normal-sinfonlineb.fqnovel.com/reading/user/privilege/add/v",
+    "searchPath": "/reading/bookapi/search/tab/v",
+    "detailPath": "/reading/bookapi/detail/v",
+    "directoryPath": "/reading/bookapi/directory/all_items/v",
+    "bookmallPath": "/reading/bookapi/bookmall/tab/v",
+    "bookmallChangePath": "/reading/bookapi/bookmall/cell/change/v",
+    "registerKeyPath": "/reading/crypt/registerkey",
+    "fullPath": "/reading/reader/full/v/",
+    "batchFullPath": "/reading/reader/batch_full/v",
+    "aid": "1967",
+    "appName": "novelapp",
+    "packageName": "com.dragon.read",
+    "channel": "43536163a",
+    "versionCode": "70132",
+    "versionName": "7.0.1.32",
+    "dhAid": "13",
+    "dhVersionCode": "66.9",
+    "dhUserAgent": "com.ss.android.article.news/13400 (Linux; U; Android 10; zh_CN; tb8788p1_64_bsp; Build/QQ3A.200805.001)",
+    "cmAid": "3040",
+    "cmVersionCode": "58932",
+    "cmVersionName": "5.8.9.32",
+    "argusSignKeyHex": "ac1adaae95a7af94a5114ab3b3a97dd80050aa0a39314c40528caec95256c28c",
+    "argusAesKeyHex": "d31e3718288a1027baab59f146a09a9c",
+    "argusAesIvHex": "ea180a0336ed352fcd24e4d50018ae54",
+    "argusLicenseId": "1611921764",
+    "argusSdkVersion": "v04.04.05-ov-android",
+    "argusSdkVersionInt": 134744640,
+    "argusCallType": 738,
+    "registerKeyStaticKeyBase64": "rCXGfd2POMGzeiNIgo4iLg==",
+    "routePriority": [
+      "batch_full",
+      "full",
+      "dh",
+      "cm"
+    ],
+    "enableBatchFullRoute": true,
+    "enableFullRoute": true,
+    "enableDhRoute": true,
+    "enableCmRoute": true,
+    "batchFullMaxSize": 20,
+    "batchMinIntervalMs": 1200,
+    "sessionMaxAgeHours": 24,
+    "keyMaxAgeHours": 24,
+    "customFlags": {}
+  }
+}

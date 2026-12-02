@@ -11,7 +11,7 @@ import java.io.ByteArrayOutputStream
 import java.util.zip.GZIPOutputStream
 
 /**
- * Pure ABI-v2 remote Hongguo playback plugin (`v4`, `3.0.0`).
+ * Pure ABI-v3 remote Hongguo playback plugin (`hongguo-v5`, `4.0.0`).
  *
  * - Consumes strongly-typed [HongguoHotfixConfig] directly (no customFlags workarounds)
  * - Preserves authentic per-device sanitized fingerprint from host HardwareProfile
@@ -20,7 +20,7 @@ import java.util.zip.GZIPOutputStream
 class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
 
     override val pluginId: String = "hongguo_remote_patch"
-    override val pluginVersion: String = "3.0.0"
+    override val pluginVersion: String = "4.0.0"
     override val handlesPlayback: Boolean = true
     override val handlesDeviceSession: Boolean = false
 
@@ -31,7 +31,7 @@ class HotfixHongguoEngine : BaseHongguoPlaybackPlugin() {
     private var preloadCooldownUntilMs: Long = 0L
 
     companion object {
-        private const val TAG = "EngineV4"
+        private const val TAG = "EngineV5"
         private const val PRELOAD_EMPTY_COOLDOWN_MS = 60_000L
     }
 
