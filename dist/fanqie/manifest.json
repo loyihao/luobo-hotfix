@@ -1,0 +1,93 @@
+{
+  "pluginId": "fanqie",
+  "schemaVersion": 1,
+  "patchVersion": 1,
+  "payloadBase64": "eyJwbHVnaW5JZCI6ImZhbnFpZSIsInNjaGVtYVZlcnNpb24iOjEsInBhdGNoVmVyc2lvbiI6MSwibWluSG9zdEFwaVZlcnNpb24iOjMsIm1heEhvc3RBcGlWZXJzaW9uIjowLCJmb3JjZUJ1aWx0SW4iOmZhbHNlLCJwYXRjaFRhZyI6ImZhbnFpZS12MSIsInB1Ymxpc2hlZEF0IjoiMjAyNi0xMi0wMlQxNDoyOTo1NFoiLCJub3RlcyI6IkZhbnFpZSB2MSAoQUJJIHYzLCBtb25vcmVwbyBkaXN0L2ZhbnFpZSk6IE9mZmljaWFsIGFpZD0xOTY3IGRyYWdvbiBBcmd1cy9yZWdpc3RlcmtleSBzZXNzaW9uLCBib29rbWFsbC9zZWFyY2gvZGV0YWlsL2RpcmVjdG9yeSBwYXJzZXJzLCBhbmQgNC1yb3V0ZSBjaGFwdGVyIGRlY3J5cHRpb24gKGJhdGNoX2Z1bGwsIGZ1bGwsIERIIDMwNzEsIENNIDMwNzIpLiIsImNvbmZpZyI6eyJhcGlIb3N0cyI6WyJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmViLmZxbm92ZWwuY29tIiwiaHR0cHM6Ly9hcGk1LW5vcm1hbC1zaW5mb25saW5lYS5mcW5vdmVsLmNvbSIsImh0dHBzOi8vYXBpNS1ub3JtYWwtc2luZm9ubGluZWMuZnFub3ZlbC5jb20iLCJodHRwczovL3JlYWRpbmcuc25zc2RrLmNvbSJdLCJkaEVuZHBvaW50cyI6WyJodHRwczovL25vdmVsLnNuc3Nkay5jb20vYXBpL25vdmVsL2Jvb2svcmVhZGVyL2NvbnRlbnQvdjEiLCJodHRwczovL2lzLnNuc3Nkay5jb20vYXBpL25vdmVsL2Jvb2svcmVhZGVyL2NvbnRlbnQvdjEiXSwiY21FbmRwb2ludHMiOlsiaHR0cHM6Ly9ub3ZlbGZtLWhsLnNuc3Nkay5jb20vbm92ZWxmbS9wbGF5ZXJhcGkvZnVsbC9tZ2V0L3YxLyJdLCJyZWdpc3RlclVybCI6Imh0dHBzOi8vbG9nNS1hcHBsb2ctbGYuZnFub3ZlbC5jb20vc2VydmljZS8yL2RldmljZV9yZWdpc3Rlci8/dHRfZGF0YT1hJnVzZV9zdG9yZV9yZWdpb25fY29va2llPTEiLCJmYWxsYmFja1JlZ2lzdGVyVXJsIjoiaHR0cHM6Ly9pcy5zbnNzZGsuY29tL3NlcnZpY2UvMi9kZXZpY2VfcmVnaXN0ZXIvP3R0X2RhdGE9YSZ1c2Vfc3RvcmVfcmVnaW9uX2Nvb2tpZT0xIiwiYWN0aXZhdGVVcmxCYXNlIjoiaHR0cHM6Ly9sb2c1LWFwcGxvZy1sZi5mcW5vdmVsLmNvbS9zZXJ2aWNlLzIvYXBwX2FsZXJ0X2NoZWNrLyIsInByaXZpbGVnZUFjdGl2YXRlVXJsIjoiaHR0cHM6Ly9hcGk1LW5vcm1hbC1zaW5mb25saW5lYi5mcW5vdmVsLmNvbS9yZWFkaW5nL3VzZXIvcHJpdmlsZWdlL2FkZC92Iiwic2VhcmNoUGF0aCI6Ii9yZWFkaW5nL2Jvb2thcGkvc2VhcmNoL3RhYi92IiwiZGV0YWlsUGF0aCI6Ii9yZWFkaW5nL2Jvb2thcGkvZGV0YWlsL3YiLCJkaXJlY3RvcnlQYXRoIjoiL3JlYWRpbmcvYm9va2FwaS9kaXJlY3RvcnkvYWxsX2l0ZW1zL3YiLCJib29rbWFsbFBhdGgiOiIvcmVhZGluZy9ib29rYXBpL2Jvb2ttYWxsL3RhYi92IiwiYm9va21hbGxDaGFuZ2VQYXRoIjoiL3JlYWRpbmcvYm9va2FwaS9ib29rbWFsbC9jZWxsL2NoYW5nZS92IiwicmVnaXN0ZXJLZXlQYXRoIjoiL3JlYWRpbmcvY3J5cHQvcmVnaXN0ZXJrZXkiLCJmdWxsUGF0aCI6Ii9yZWFkaW5nL3JlYWRlci9mdWxsL3YvIiwiYmF0Y2hGdWxsUGF0aCI6Ii9yZWFkaW5nL3JlYWRlci9iYXRjaF9mdWxsL3YiLCJhaWQiOiIxOTY3IiwiYXBwTmFtZSI6Im5vdmVsYXBwIiwicGFja2FnZU5hbWUiOiJjb20uZHJhZ29uLnJlYWQiLCJjaGFubmVsIjoiNDM1MzYxNjNhIiwidmVyc2lvbkNvZGUiOiI3MDEzMiIsInZlcnNpb25OYW1lIjoiNy4wLjEuMzIiLCJkaEFpZCI6IjEzIiwiZGhWZXJzaW9uQ29kZSI6IjY2LjkiLCJkaFVzZXJBZ2VudCI6ImNvbS5zcy5hbmRyb2lkLmFydGljbGUubmV3cy8xMzQwMCAoTGludXg7IFU7IEFuZHJvaWQgMTA7IHpoX0NOOyB0Yjg3ODhwMV82NF9ic3A7IEJ1aWxkL1FRM0EuMjAwODA1LjAwMSkiLCJjbUFpZCI6IjMwNDAiLCJjbVZlcnNpb25Db2RlIjoiNTg5MzIiLCJjbVZlcnNpb25OYW1lIjoiNS44LjkuMzIiLCJhcmd1c1NpZ25LZXlIZXgiOiJhYzFhZGFhZTk1YTdhZjk0YTUxMTRhYjNiM2E5N2RkODAwNTBhYTBhMzkzMTRjNDA1MjhjYWVjOTUyNTZjMjhjIiwiYXJndXNBZXNLZXlIZXgiOiJkMzFlMzcxODI4OGExMDI3YmFhYjU5ZjE0NmEwOWE5YyIsImFyZ3VzQWVzSXZIZXgiOiJlYTE4MGEwMzM2ZWQzNTJmY2QyNGU0ZDUwMDE4YWU1NCIsImFyZ3VzTGljZW5zZUlkIjoiMTYxMTkyMTc2NCIsImFyZ3VzU2RrVmVyc2lvbiI6InYwNC4wNC4wNS1vdi1hbmRyb2lkIiwiYXJndXNTZGtWZXJzaW9uSW50IjoxMzQ3NDQ2NDAsImFyZ3VzQ2FsbFR5cGUiOjczOCwicmVnaXN0ZXJLZXlTdGF0aWNLZXlCYXNlNjQiOiJyQ1hHZmQyUE9NR3plaU5JZ280aUxnPT0iLCJyb3V0ZVByaW9yaXR5IjpbImJhdGNoX2Z1bGwiLCJmdWxsIiwiZGgiLCJjbSJdLCJlbmFibGVCYXRjaEZ1bGxSb3V0ZSI6dHJ1ZSwiZW5hYmxlRnVsbFJvdXRlIjp0cnVlLCJlbmFibGVEaFJvdXRlIjp0cnVlLCJlbmFibGVDbVJvdXRlIjp0cnVlLCJiYXRjaEZ1bGxNYXhTaXplIjoyMCwiYmF0Y2hNaW5JbnRlcnZhbE1zIjoxMjAwLCJzZXNzaW9uTWF4QWdlSG91cnMiOjI0LCJrZXlNYXhBZ2VIb3VycyI6MjQsImN1c3RvbUZsYWdzIjp7fX0sImRleCI6eyJlbmFibGVkIjp0cnVlLCJlbnRyeUNsYXNzIjoiY29tLmx1b2JvLmZhbnFpZS5wYXRjaC5Ib3RmaXhGYW5xaWVFbmdpbmUiLCJzaGEyNTYiOiIzYzY1NzIxNTQzNDgzZTA5YTRkODNiYTU3NzYzYWJjM2M4NjIzMjJkMzM4YzdhYzRkNzQ4OTQ5ZTYyYjk1YjZiIiwic2l6ZUJ5dGVzIjo4ODY4OCwibWlycm9ycyI6WyJodHRwczovL2NuYi5jb29sL2x1b2JvLWFwcHMvbHVvYm8taG90Zml4Ly0vZ2l0L3Jhdy9mYW5xaWUtdjEvZGlzdC9mYW5xaWUvZmFucWllLXBhdGNoLmRleCIsImh0dHBzOi8vdGVzdGluZ2NmLmpzZGVsaXZyLm5ldC9naC9sb3lpaGFvL2x1b2JvLWhvdGZpeEBmYW5xaWUtdjEvZGlzdC9mYW5xaWUvZmFucWllLXBhdGNoLmRleCIsImh0dHBzOi8vZmFzdGx5LmpzZGVsaXZyLm5ldC9naC9sb3lpaGFvL2x1b2JvLWhvdGZpeEBmYW5xaWUtdjEvZGlzdC9mYW5xaWUvZmFucWllLXBhdGNoLmRleCIsImh0dHBzOi8vY2RuLmpzZGVsaXZyLm5ldC9naC9sb3lpaGFvL2x1b2JvLWhvdGZpeEBmYW5xaWUtdjEvZGlzdC9mYW5xaWUvZmFucWllLXBhdGNoLmRleCIsImh0dHBzOi8vcmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbS9sb3lpaGFvL2x1b2JvLWhvdGZpeC9mYW5xaWUtdjEvZGlzdC9mYW5xaWUvZmFucWllLXBhdGNoLmRleCJdfX0=",
+  "signature": "MEYCIQDkB0+SIYTE7O2dViHApoTdXUSy6QGHM3pGXE3gfQAZpwIhAIwQwEFrSAS1OHkYhk9g+qlir+Z/jzpy/6ihGx4O80kG",
+  "_readablePreview": {
+    "pluginId": "fanqie",
+    "schemaVersion": 1,
+    "patchVersion": 1,
+    "minHostApiVersion": 3,
+    "maxHostApiVersion": 0,
+    "forceBuiltIn": false,
+    "patchTag": "fanqie-v1",
+    "publishedAt": "2026-12-02T14:29:54Z",
+    "notes": "Fanqie v1 (ABI v3, monorepo dist/fanqie): Official aid=1967 dragon Argus/registerkey session, bookmall/search/detail/directory parsers, and 4-route chapter decryption (batch_full, full, DH 3071, CM 3072).",
+    "config": {
+      "apiHosts": [
+        "https://api5-normal-sinfonlineb.fqnovel.com",
+        "https://api5-normal-sinfonlinea.fqnovel.com",
+        "https://api5-normal-sinfonlinec.fqnovel.com",
+        "https://reading.snssdk.com"
+      ],
+      "dhEndpoints": [
+        "https://novel.snssdk.com/api/novel/book/reader/content/v1",
+        "https://is.snssdk.com/api/novel/book/reader/content/v1"
+      ],
+      "cmEndpoints": [
+        "https://novelfm-hl.snssdk.com/novelfm/playerapi/full/mget/v1/"
+      ],
+      "registerUrl": "https://log5-applog-lf.fqnovel.com/service/2/device_register/?tt_data=a&use_store_region_cookie=1",
+      "fallbackRegisterUrl": "https://is.snssdk.com/service/2/device_register/?tt_data=a&use_store_region_cookie=1",
+      "activateUrlBase": "https://log5-applog-lf.fqnovel.com/service/2/app_alert_check/",
+      "privilegeActivateUrl": "https://api5-normal-sinfonlineb.fqnovel.com/reading/user/privilege/add/v",
+      "searchPath": "/reading/bookapi/search/tab/v",
+      "detailPath": "/reading/bookapi/detail/v",
+      "directoryPath": "/reading/bookapi/directory/all_items/v",
+      "bookmallPath": "/reading/bookapi/bookmall/tab/v",
+      "bookmallChangePath": "/reading/bookapi/bookmall/cell/change/v",
+      "registerKeyPath": "/reading/crypt/registerkey",
+      "fullPath": "/reading/reader/full/v/",
+      "batchFullPath": "/reading/reader/batch_full/v",
+      "aid": "1967",
+      "appName": "novelapp",
+      "packageName": "com.dragon.read",
+      "channel": "43536163a",
+      "versionCode": "70132",
+      "versionName": "7.0.1.32",
+      "dhAid": "13",
+      "dhVersionCode": "66.9",
+      "dhUserAgent": "com.ss.android.article.news/13400 (Linux; U; Android 10; zh_CN; tb8788p1_64_bsp; Build/QQ3A.200805.001)",
+      "cmAid": "3040",
+      "cmVersionCode": "58932",
+      "cmVersionName": "5.8.9.32",
+      "argusSignKeyHex": "ac1adaae95a7af94a5114ab3b3a97dd80050aa0a39314c40528caec95256c28c",
+      "argusAesKeyHex": "d31e3718288a1027baab59f146a09a9c",
+      "argusAesIvHex": "ea180a0336ed352fcd24e4d50018ae54",
+      "argusLicenseId": "1611921764",
+      "argusSdkVersion": "v04.04.05-ov-android",
+      "argusSdkVersionInt": 134744640,
+      "argusCallType": 738,
+      "registerKeyStaticKeyBase64": "rCXGfd2POMGzeiNIgo4iLg==",
+      "routePriority": [
+        "batch_full",
+        "full",
+        "dh",
+        "cm"
+      ],
+      "enableBatchFullRoute": true,
+      "enableFullRoute": true,
+      "enableDhRoute": true,
+      "enableCmRoute": true,
+      "batchFullMaxSize": 20,
+      "batchMinIntervalMs": 1200,
+      "sessionMaxAgeHours": 24,
+      "keyMaxAgeHours": 24,
+      "customFlags": {}
+    },
+    "dex": {
+      "enabled": true,
+      "entryClass": "com.luobo.fanqie.patch.HotfixFanqieEngine",
+      "sha256": "3c65721543483e09a4d83ba57763abc3c862322d338c7ac4d748949e62b95b6b",
+      "sizeBytes": 88688,
+      "mirrors": [
+        "https://cnb.cool/luobo-apps/luobo-hotfix/-/git/raw/fanqie-v1/dist/fanqie/fanqie-patch.dex",
+        "https://testingcf.jsdelivr.net/gh/loyihao/luobo-hotfix@fanqie-v1/dist/fanqie/fanqie-patch.dex",
+        "https://fastly.jsdelivr.net/gh/loyihao/luobo-hotfix@fanqie-v1/dist/fanqie/fanqie-patch.dex",
+        "https://cdn.jsdelivr.net/gh/loyihao/luobo-hotfix@fanqie-v1/dist/fanqie/fanqie-patch.dex",
+        "https://raw.githubusercontent.com/loyihao/luobo-hotfix/fanqie-v1/dist/fanqie/fanqie-patch.dex"
+      ]
+    }
+  }
+}
