@@ -1,0 +1,90 @@
+{
+  "pluginId": "hongguo",
+  "schemaVersion": 1,
+  "patchVersion": 5,
+  "payloadBase64": "eyJwbHVnaW5JZCI6ImhvbmdndW8iLCJzY2hlbWFWZXJzaW9uIjoxLCJwYXRjaFZlcnNpb24iOjUsIm1pbkhvc3RBcGlWZXJzaW9uIjozLCJtYXhIb3N0QXBpVmVyc2lvbiI6MCwiZm9yY2VCdWlsdEluIjpmYWxzZSwicGF0Y2hUYWciOiJob25nZ3VvLXY1IiwicHVibGlzaGVkQXQiOiIyMDI2LTEyLTAyVDE0OjI5OjQzWiIsIm5vdGVzIjoiSG9uZ2d1byB2NSAoQUJJIHYzLCBtb25vcmVwbyBkaXN0L2hvbmdndW8pOiBWNSBNZWR1c2EvSGVsaW9zIG11bHRpLXJvdXRlIHBsYXliYWNrLCBhdXRoZW50aWMgZGV2aWNlIGZpbmdlcnByaW50IHNlc3Npb24gcm90YXRpb24sIGNvZGVjIGZhbGxiYWNrLCBhbmQgdW5pZmllZCBicmlkZ2UuIiwiY29uZmlnIjp7InY1UHJlbG9hZEVuZHBvaW50cyI6WyJodHRwczovL3JlYWRpbmcuc25zc2RrLmNvbS9ub3ZlbC9wbGF5ZXIvbXVsdGlfdmlkZW9fbW9kZWwvcHJlbG9hZC92MSJdLCJ2NVBsYXllckVuZHBvaW50cyI6WyJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmViLmZxbm92ZWwuY29tL25vdmVsL3BsYXllci9tdWx0aV92aWRlb19tb2RlbC9wbGF5ZXIvdjEiLCJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmVhLmZxbm92ZWwuY29tL25vdmVsL3BsYXllci9tdWx0aV92aWRlb19tb2RlbC9wbGF5ZXIvdjEiXSwidjVWaWRlb1RhYkVuZHBvaW50cyI6WyJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmViLmZxbm92ZWwuY29tL3JlYWRpbmcvYm9va2FwaS92aWRlb190YWIvbXVsdGlfdmlkZW9fbW9kZWwvdjEvIiwiaHR0cHM6Ly9hcGk1LW5vcm1hbC1zaW5mb25saW5lYS5mcW5vdmVsLmNvbS9yZWFkaW5nL2Jvb2thcGkvdmlkZW9fdGFiL211bHRpX3ZpZGVvX21vZGVsL3YxLyIsImh0dHBzOi8vcmVhZGluZy5zbnNzZGsuY29tL3JlYWRpbmcvYm9va2FwaS92aWRlb190YWIvbXVsdGlfdmlkZW9fbW9kZWwvdjEvIl0sInBsYXliYWNrQXBpQmFzZXMiOlsiaHR0cHM6Ly9hcGk1LW5vcm1hbC1zaW5mb25saW5lYS5mcW5vdmVsLmNvbS9ub3ZlbC9wbGF5ZXIvbXVsdGlfdmlkZW9fbW9kZWwvdjEvIiwiaHR0cHM6Ly9hcGk1LW5vcm1hbC1zaW5mb25saW5lYi5mcW5vdmVsLmNvbS9ub3ZlbC9wbGF5ZXIvbXVsdGlfdmlkZW9fbW9kZWwvdjEvIiwiaHR0cHM6Ly9hcGk1LW5vcm1hbC1obC5mcW5vdmVsLmNvbS9ub3ZlbC9wbGF5ZXIvbXVsdGlfdmlkZW9fbW9kZWwvdjEvIiwiaHR0cHM6Ly9hcGk1LW5vcm1hbC1sZi5mcW5vdmVsLmNvbS9ub3ZlbC9wbGF5ZXIvbXVsdGlfdmlkZW9fbW9kZWwvdjEvIl0sIm9mZmljaWFsUGxheWJhY2tBcGlCYXNlcyI6WyJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmVhLmZxbm92ZWwuY29tL25vdmVsL3BsYXllci92aWRlb19tb2RlbC92MS8iLCJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmViLmZxbm92ZWwuY29tL25vdmVsL3BsYXllci92aWRlb19tb2RlbC92MS8iXSwiYXBpSG9zdHMiOlsiaHR0cHM6Ly9hcGk1LW5vcm1hbC1zaW5mb25saW5lYS5mcW5vdmVsLmNvbSIsImh0dHBzOi8vYXBpNS1ub3JtYWwtc2luZm9ubGluZWIuZnFub3ZlbC5jb20iLCJodHRwczovL2FwaTUtbm9ybWFsLXNpbmZvbmxpbmVjLmZxbm92ZWwuY29tIl0sImFpSG9zdHMiOlsiaHR0cHM6Ly9hcGk1LW5vcm1hbC1sZi5mcW5vdmVsLmNvbSIsImh0dHBzOi8vYXBpNS1ub3JtYWwtc2luZm9ubGluZWEuZnFub3ZlbC5jb20iXSwid2ViQmFzZVVybCI6Imh0dHBzOi8vaG9uZ2d1b2R1YW5qdS5jb20iLCJyZWdpc3RlclVybCI6Imh0dHBzOi8vbG9nNS1hcHBsb2ctbGYuZnFub3ZlbC5jb20vc2VydmljZS8yL2RldmljZV9yZWdpc3Rlci8/dHRfZGF0YT1hJmNyb25ldF92ZXJzaW9uPThkNDBmODMzXzIwMjYtMDMtMDMmdHRuZXRfdmVyc2lvbj00LjIuMjQzLjMxLWRvdXlpbiZ1c2Vfc3RvcmVfcmVnaW9uX2Nvb2tpZT0xIiwiZmFsbGJhY2tSZWdpc3RlclVybCI6Imh0dHBzOi8vaXMuc25zc2RrLmNvbS9zZXJ2aWNlLzIvZGV2aWNlX3JlZ2lzdGVyLz90dF9kYXRhPWEmY3JvbmV0X3ZlcnNpb249OGQ0MGY4MzNfMjAyNi0wMy0wMyZ0dG5ldF92ZXJzaW9uPTQuMi4yNDMuMzEtZG91eWluJnVzZV9zdG9yZV9yZWdpb25fY29va2llPTEiLCJhY3RpdmF0ZVVybEJhc2UiOiJodHRwczovL2xvZzUtYXBwbG9nLWxmLmZxbm92ZWwuY29tL3NlcnZpY2UvMi9hcHBfYWxlcnRfY2hlY2svIiwicHJpbWFyeUFpZCI6IjE5NjciLCJwcmltYXJ5QXBwTmFtZSI6Im5vdmVsYXBwIiwiYmFja3VwQWlkIjoiNTg1NDc4IiwiYmFja3VwQXBwTmFtZSI6Im5vdmVscmVhZCIsIm9mZmljaWFsQWlkIjoiODY2MiIsIm9mZmljaWFsQXBwTmFtZSI6Im5vdmVscmVhZCIsIm9mZmljaWFsVmVyc2lvbkNvZGUiOiI3NDUzMiIsIm9mZmljaWFsVmVyc2lvbk5hbWUiOiI3LjQuNS4zMiIsIm9mZmljaWFsQ2hhbm5lbCI6InVwZGF0ZV82NCIsInJlZ2lzdGVyVXNlckFnZW50IjoiY29tLnBob2VuaXgucmVhZC83NDUzMiAoTGludXg7IFU7IEFuZHJvaWQgMTY7IHpoX0NOOyAyNTA1M1JUNDdDOyBCdWlsZC9CUDJBLjI1MDYwNS4wMzEuQTMpIiwicGxheWJhY2tVc2VyQWdlbnQiOiJjb20ucGhvZW5peC5yZWFkLzc0NTMyIChMaW51eDsgVTsgQW5kcm9pZCAxMjsgemhfQ05fI0hhbnM7IFBHVC1BTjEwOyBCdWlsZC9WNDE3SVI7dHQtb2svMy4xMi4xMy4yMCkiLCJ2NVByZWxvYWRVc2VyQWdlbnQiOiJva2h0dHAvNC4xMi4wIiwidjVWaWRlb1RhYlVzZXJBZ2VudCI6ImNvbS5waG9lbml4LnJlYWQvNzQ1MzIgKExpbnV4OyBVOyBBbmRyb2lkIDk7IFNNLU45ODYwOyBCdWlsZC9QUTNBLjE5MDcwNS4xMDI0MTExMTt0dC1vay8zLjEyLjEzLjIwKSIsInY1RW52ZWxvcGVWZXJzaW9uIjoidjA0LjEwLjAzLW1sLWFuZHJvaWQiLCJ2NUVudmVsb3BlQnVpbGQiOiJ2MDQuMTAuMDMuMDQtYnVnZml4IiwidjVMaWNlbnNlIjoiNjQ2NjM3Nzk0IiwidjVGaWVsZDIxIjozMTIsInY1QnJhbmNoVGFyZ2V0IjoxMiwic2Vzc2lvbk1heEFnZUhvdXJzIjoxMiwiZW5hYmxlVjVSb3V0ZXMiOnRydWUsImVuYWJsZUxlZ2FjeVJvdXRlcyI6dHJ1ZSwiY3VzdG9tRmxhZ3MiOnt9fSwiZGV4Ijp7ImVuYWJsZWQiOnRydWUsImVudHJ5Q2xhc3MiOiJjb20ubHVvYm8uaG9uZ2d1by5wYXRjaC5Ib3RmaXhIb25nZ3VvRW5naW5lIiwic2hhMjU2IjoiOTQwZjllN2U1MTU4ZTQzMTQ1YWFjYzc4ZWFmMWQ0ZjYxOGYwMmVkNzIzM2QwZjM4MThiYWMzZDY3ZGYzOWFjMyIsInNpemVCeXRlcyI6ODcxMTIsIm1pcnJvcnMiOlsiaHR0cHM6Ly9jbmIuY29vbC9sdW9iby1hcHBzL2x1b2JvLWhvdGZpeC8tL2dpdC9yYXcvaG9uZ2d1by12NS9kaXN0L2hvbmdndW8vaG9uZ2d1by1wYXRjaC5kZXgiLCJodHRwczovL3Rlc3RpbmdjZi5qc2RlbGl2ci5uZXQvZ2gvbG95aWhhby9sdW9iby1ob3RmaXhAaG9uZ2d1by12NS9kaXN0L2hvbmdndW8vaG9uZ2d1by1wYXRjaC5kZXgiLCJodHRwczovL2Zhc3RseS5qc2RlbGl2ci5uZXQvZ2gvbG95aWhhby9sdW9iby1ob3RmaXhAaG9uZ2d1by12NS9kaXN0L2hvbmdndW8vaG9uZ2d1by1wYXRjaC5kZXgiLCJodHRwczovL2Nkbi5qc2RlbGl2ci5uZXQvZ2gvbG95aWhhby9sdW9iby1ob3RmaXhAaG9uZ2d1by12NS9kaXN0L2hvbmdndW8vaG9uZ2d1by1wYXRjaC5kZXgiLCJodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vbG95aWhhby9sdW9iby1ob3RmaXgvaG9uZ2d1by12NS9kaXN0L2hvbmdndW8vaG9uZ2d1by1wYXRjaC5kZXgiXX19",
+  "signature": "MEQCIEZsu0H4UGjHUeYHceI93YKNfj1hxNaK+g0u/7YOFP8WAiAVLSlSyjozEa+e0JVk49ldN9+Dwd+00opnEn3Y36IiqA==",
+  "_readablePreview": {
+    "pluginId": "hongguo",
+    "schemaVersion": 1,
+    "patchVersion": 5,
+    "minHostApiVersion": 3,
+    "maxHostApiVersion": 0,
+    "forceBuiltIn": false,
+    "patchTag": "hongguo-v5",
+    "publishedAt": "2026-12-02T14:29:43Z",
+    "notes": "Hongguo v5 (ABI v3, monorepo dist/hongguo): V5 Medusa/Helios multi-route playback, authentic device fingerprint session rotation, codec fallback, and unified bridge.",
+    "config": {
+      "v5PreloadEndpoints": [
+        "https://reading.snssdk.com/novel/player/multi_video_model/preload/v1"
+      ],
+      "v5PlayerEndpoints": [
+        "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/player/v1",
+        "https://api5-normal-sinfonlinea.fqnovel.com/novel/player/multi_video_model/player/v1"
+      ],
+      "v5VideoTabEndpoints": [
+        "https://api5-normal-sinfonlineb.fqnovel.com/reading/bookapi/video_tab/multi_video_model/v1/",
+        "https://api5-normal-sinfonlinea.fqnovel.com/reading/bookapi/video_tab/multi_video_model/v1/",
+        "https://reading.snssdk.com/reading/bookapi/video_tab/multi_video_model/v1/"
+      ],
+      "playbackApiBases": [
+        "https://api5-normal-sinfonlinea.fqnovel.com/novel/player/multi_video_model/v1/",
+        "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/multi_video_model/v1/",
+        "https://api5-normal-hl.fqnovel.com/novel/player/multi_video_model/v1/",
+        "https://api5-normal-lf.fqnovel.com/novel/player/multi_video_model/v1/"
+      ],
+      "officialPlaybackApiBases": [
+        "https://api5-normal-sinfonlinea.fqnovel.com/novel/player/video_model/v1/",
+        "https://api5-normal-sinfonlineb.fqnovel.com/novel/player/video_model/v1/"
+      ],
+      "apiHosts": [
+        "https://api5-normal-sinfonlinea.fqnovel.com",
+        "https://api5-normal-sinfonlineb.fqnovel.com",
+        "https://api5-normal-sinfonlinec.fqnovel.com"
+      ],
+      "aiHosts": [
+        "https://api5-normal-lf.fqnovel.com",
+        "https://api5-normal-sinfonlinea.fqnovel.com"
+      ],
+      "webBaseUrl": "https://hongguoduanju.com",
+      "registerUrl": "https://log5-applog-lf.fqnovel.com/service/2/device_register/?tt_data=a&cronet_version=8d40f833_2026-03-03&ttnet_version=4.2.243.31-douyin&use_store_region_cookie=1",
+      "fallbackRegisterUrl": "https://is.snssdk.com/service/2/device_register/?tt_data=a&cronet_version=8d40f833_2026-03-03&ttnet_version=4.2.243.31-douyin&use_store_region_cookie=1",
+      "activateUrlBase": "https://log5-applog-lf.fqnovel.com/service/2/app_alert_check/",
+      "primaryAid": "1967",
+      "primaryAppName": "novelapp",
+      "backupAid": "585478",
+      "backupAppName": "novelread",
+      "officialAid": "8662",
+      "officialAppName": "novelread",
+      "officialVersionCode": "74532",
+      "officialVersionName": "7.4.5.32",
+      "officialChannel": "update_64",
+      "registerUserAgent": "com.phoenix.read/74532 (Linux; U; Android 16; zh_CN; 25053RT47C; Build/BP2A.250605.031.A3)",
+      "playbackUserAgent": "com.phoenix.read/74532 (Linux; U; Android 12; zh_CN_#Hans; PGT-AN10; Build/V417IR;tt-ok/3.12.13.20)",
+      "v5PreloadUserAgent": "okhttp/4.12.0",
+      "v5VideoTabUserAgent": "com.phoenix.read/74532 (Linux; U; Android 9; SM-N9860; Build/PQ3A.190705.10241111;tt-ok/3.12.13.20)",
+      "v5EnvelopeVersion": "v04.10.03-ml-android",
+      "v5EnvelopeBuild": "v04.10.03.04-bugfix",
+      "v5License": "646637794",
+      "v5Field21": 312,
+      "v5BranchTarget": 12,
+      "sessionMaxAgeHours": 12,
+      "enableV5Routes": true,
+      "enableLegacyRoutes": true,
+      "customFlags": {}
+    },
+    "dex": {
+      "enabled": true,
+      "entryClass": "com.luobo.hongguo.patch.HotfixHongguoEngine",
+      "sha256": "940f9e7e5158e43145aacc78eaf1d4f618f02ed7233d0f3818bac3d67df39ac3",
+      "sizeBytes": 87112,
+      "mirrors": [
+        "https://cnb.cool/luobo-apps/luobo-hotfix/-/git/raw/hongguo-v5/dist/hongguo/hongguo-patch.dex",
+        "https://testingcf.jsdelivr.net/gh/loyihao/luobo-hotfix@hongguo-v5/dist/hongguo/hongguo-patch.dex",
+        "https://fastly.jsdelivr.net/gh/loyihao/luobo-hotfix@hongguo-v5/dist/hongguo/hongguo-patch.dex",
+        "https://cdn.jsdelivr.net/gh/loyihao/luobo-hotfix@hongguo-v5/dist/hongguo/hongguo-patch.dex",
+        "https://raw.githubusercontent.com/loyihao/luobo-hotfix/hongguo-v5/dist/hongguo/hongguo-patch.dex"
+      ]
+    }
+  }
+}
